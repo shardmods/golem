@@ -1,0 +1,62 @@
+golem::tape: reader for ground-truth tapes of the real vanilla client
+
+A tape is recorded by the golem-rec javaagent inside the unmodified vanilla client (recorder/,
+format in recorder/TAPE.md) and holds, in the order they happened on the client:
+
+  Meta        game version, protocol, options, key bindings, the script that drove the run
+  FrameStart  start of Minecraft.runTick (one per frame)
+  TickStart / TickEnd   around Minecraft.tick()
+  PacketIn    each clientbound packet when its handler ran (raw frame: varint id + body)
+  PacketOut   each serverbound packet when Connection.sendPacket was called (raw frame)
+  Input       keys / mouse buttons by KeyMapping name, mouse movement, the per-frame turn delta,
+              scroll, typed characters, chat and command strings
+  State       end-of-tick player snapshot (position, rotation, flags, hit result, inventory hash)
+  Gui         screens opened/closed and GUI actions (containerInput etc.)
+  Note / End  recorder notes, end of the script
+
+How golem is meant to use it (the differential test):
+
+  1. Feed the tape's PacketIn frames and Input events into golem in tape order, running a golem
+     tick at every TickStart..TickEnd.
+  2. Require that golem emits exactly the tape's PacketOut frames, byte for byte, in the same order
+     and in the same tick (or the same gap between ticks).
+  3. On a mismatch, compare golem's player state with the State record of the last tick to see
+     where the simulation diverged.
+
+Things the verifier has to know (measured, see lab/README.md "Determinism"):
+
+  * Packets with flags & OFF_THREAD are handled / sent on vanilla's netty thread. Their position
+    relative to ticks is real but not reproducible: treat them as a separate ordered stream
+    (keep_alive replies, chunk_batch_received, login and configuration replies).
+  * chunk_batch_received carries a float computed from wall-clock time; mask its payload.
+  * `wire-reorder` notes mark places where vanilla itself put two packets on the wire in a
+    different order than it sent them (a main-thread send racing a netty-thread send).
+  * Inputs never lie inside a tick. Mouse turns are applied once per frame after that frame's
+    ticks (Input::Turn has the exact doubles vanilla consumed).
+
+API (mod.rs):
+
+  let bytes = std::fs::read(path)?;
+  let tape = golem::tape::Tape::new(&bytes)?;      // checks the magic
+  let meta = tape.meta();                            // Option<Meta>: meta.get("game.protocol"), .sensitivity()
+  for rec in tape.records() {                        // zero-copy; Result per record
+      let rec = rec?;                                // Err(Truncated) once at a cut-off tail
+      match rec.event {
+          Event::PacketOut(p) => { p.proto; p.id(); p.body(); p.frame; p.seq; p.off_thread(); }
+          Event::Input(Input::Key { action, mappings, .. }) => { for name in mappings { /* "key.forward" */ } }
+          Event::State(State { tick, player: Some(s) }) => { s.pos; s.y_rot; s.flags; s.hit; }
+          _ => {}
+      }
+  }
+  golem::tape::summarize(&bytes, &mut std::io::stdout(), 20)?;   // histogram + outbound ids per tick
+
+Tests:
+
+  cargo test -p golem tape:: -- --nocapture
+      synthetic      round-trips a hand-built tape, including truncation and unknown tags
+      real_tapes     parses every *.tape under lab/tapes (or $GOLEM_TAPE, a file or directory), prints the
+                     event histogram and the serverbound packet ids per tick ($GOLEM_TAPE_TICKS lines, default
+                     12), and checks the recorder's invariants (no anomalies, State follows its TickEnd,
+                     dense PacketOut seq)
+
+lab/tapetool.py is a second, independent reader (Python) with `info`, `dump`, `out` and `diff`.

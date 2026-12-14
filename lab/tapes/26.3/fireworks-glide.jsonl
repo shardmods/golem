@@ -1,0 +1,41 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"wait": 10}
+{"server": "item replace entity golem armor.chest with minecraft:elytra", "after": 3}
+{"server": "item replace entity golem hotbar.0 with minecraft:firework_rocket 16", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:firework_rocket[fireworks={flight_duration:3}] 4", "after": 2}
+{"wait": 5}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"note": "firework on the ground"}
+{"lookat": [1.5, -60.0, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 20}
+{"note": "firework in the air while standing (nothing)"}
+{"look": [0, -30], "ticks": 6}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "jump off a height, glide, boost twice"}
+{"server": "tp golem 0.5 -20 0.5 0 0", "after": 20}
+{"wait": 5}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 3}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 5}
+{"until": "fallFlying", "timeout": 60}
+{"look": [0, 10], "ticks": 6}
+{"tap": "key.use", "ticks": 1}
+{"wait": 30}
+{"tap": "key.use", "ticks": 1}
+{"wait": 40}
+{"note": "long-flight rocket, slot change while gliding"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"tap": "key.use", "ticks": 1}
+{"wait": 20}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"wait": 20}
+{"until": "onGround", "timeout": 400}
+{"wait": 10}

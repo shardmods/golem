@@ -1,0 +1,68 @@
+{"meta": {"world": "flat"}}
+{"wait": 40}
+{"cmd": "gamemode creative", "after": 2}
+{"wait": 10}
+{"tap": "key.jump", "ticks": 1}
+{"wait": 3}
+{"tap": "key.jump", "ticks": 1}
+{"until": "flying", "timeout": 40}
+{"key": "key.jump", "down": true}
+{"wait": 25}
+{"key": "key.jump", "down": false}
+{"wait": 5}
+{"key": "key.forward", "down": true}
+{"wait": 30}
+{"key": "key.sprint", "down": true}
+{"wait": 40}
+{"turn": [500, 100], "ticks": 20}
+{"wait": 20}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 15}
+{"key": "key.sneak", "down": true}
+{"wait": 15}
+{"key": "key.sneak", "down": false}
+{"wait": 5}
+{"key": "key.left", "down": true}
+{"wait": 15}
+{"key": "key.left", "down": false}
+{"key": "key.back", "down": true}
+{"wait": 15}
+{"key": "key.back", "down": false}
+{"tap": "key.jump", "ticks": 1}
+{"wait": 3}
+{"tap": "key.jump", "ticks": 1}
+{"until": "!flying", "timeout": 40}
+{"until": "onGround", "timeout": 400}
+{"wait": 10}
+{"server": "give golem minecraft:stone 1", "after": 5}
+{"wait": 5}
+{"lookat_rel": [0, -1.62, 2.5], "ticks": 8}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 10}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.inventory", "ticks": 1}
+{"until": "screen:CreativeModeInventoryScreen", "timeout": 40}
+{"wait": 5}
+{"click": {"slot": 3}}
+{"wait": 2}
+{"click": {"slot": 47}}
+{"wait": 2}
+{"click": {"slot": 5, "button": 1}}
+{"wait": 2}
+{"click": {"slot": 48}}
+{"wait": 2}
+{"click": {"slot": 46}}
+{"wait": 2}
+{"click": {"xy": [4, 4]}}
+{"wait": 5}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"cmd": "gamemode survival", "after": 2}
+{"wait": 20}

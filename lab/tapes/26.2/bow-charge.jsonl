@@ -1,0 +1,41 @@
+{"meta": {"world": "flat"}}
+{"wait": 40}
+{"server": "give golem minecraft:bow 1", "after": 5}
+{"server": "give golem minecraft:arrow 32", "after": 5}
+{"wait": 10}
+{"look": [0, -10], "ticks": 5}
+{"key": "key.use", "down": true}
+{"wait": 30}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"key": "key.use", "down": true}
+{"wait": 6}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"key": "key.use", "down": true}
+{"wait": 2}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"turn": [200, -40], "ticks": 10}
+{"wait": 10}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 5}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 5}
+{"key": "key.forward", "down": true}
+{"key": "key.sprint", "down": true}
+{"wait": 5}
+{"key": "key.use", "down": true}
+{"wait": 25}
+{"key": "key.use", "down": false}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 30}

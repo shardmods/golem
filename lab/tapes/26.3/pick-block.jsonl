@@ -1,0 +1,88 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "setblock 0 -60 2 minecraft:stone", "after": 2}
+{"server": "setblock 1 -60 2 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:3}]}", "after": 2}
+{"server": "setblock -1 -60 2 minecraft:oak_log", "after": 2}
+{"server": "setblock 2 -60 2 minecraft:red_bed[part=foot,facing=south]", "after": 2}
+{"server": "setblock 2 -60 3 minecraft:red_bed[part=head,facing=south]", "after": 2}
+{"server": "setblock -2 -60 2 minecraft:water", "after": 2}
+{"server": "summon minecraft:cow -1.5 -60 -2.5 {NoAI:1b}", "after": 2}
+{"server": "summon minecraft:armor_stand 1.5 -60 -2.5", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:dirt 4", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:stone 2", "after": 2}
+{"server": "item replace entity golem inventory.5 with minecraft:oak_log 3", "after": 3}
+{"wait": 5}
+{"note": "survival: pick stone (in hotbar), log (in main inventory), chest (absent), bed, water"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [-0.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [1.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [2.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [-1.5, -59.9, 2.5], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"note": "survival: pick a cow, an armor stand"}
+{"lookat": [-1.5, -59.3, -2.5], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [1.5, -59.3, -2.5], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"note": "creative: the same, then ctrl+pick on the chest"}
+{"cmd": "gamemode creative", "after": 10}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [-0.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [1.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [2.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [-1.5, -59.3, -2.5], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [1.5, -59.3, -2.5], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"lookat": [1.5, -59.5, 2.0], "ticks": 8}
+{"raw": 341, "down": true}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 2}
+{"raw": 341, "down": false}
+{"wait": 8}
+{"note": "creative: pick into a full hotbar, pick at the sky"}
+{"server": "item replace entity golem hotbar.0 with minecraft:sand", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:gravel", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:glass", "after": 2}
+{"server": "item replace entity golem hotbar.3 with minecraft:oak_planks", "after": 2}
+{"server": "item replace entity golem hotbar.4 with minecraft:cobblestone", "after": 2}
+{"server": "item replace entity golem hotbar.5 with minecraft:bricks", "after": 2}
+{"server": "item replace entity golem hotbar.6 with minecraft:granite", "after": 2}
+{"server": "item replace entity golem hotbar.7 with minecraft:diorite", "after": 2}
+{"server": "item replace entity golem hotbar.8 with minecraft:andesite", "after": 2}
+{"tap": "key.hotbar.4", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"look": [0, -60], "ticks": 6}
+{"tap": "key.pickItem", "ticks": 1}
+{"wait": 8}
+{"cmd": "gamemode survival", "after": 10}

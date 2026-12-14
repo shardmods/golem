@@ -1,0 +1,4 @@
+tapes/_dev/
+tapes/**/logs/
+tapes/**/last-batch.json
+__pycache__/

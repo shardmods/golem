@@ -1,0 +1,57 @@
+{"meta": {"world": "course", "timeout": 600}}
+{"wait": 40}
+{"key": "key.forward", "down": true}
+{"until": "z>12.4", "timeout": 600}
+{"key": "key.jump", "down": true}
+{"until": "z>17.4", "timeout": 600}
+{"key": "key.jump", "down": false}
+{"until": "z>36.4", "timeout": 1200}
+{"wait": 60}
+{"server": "item replace entity golem armor.feet with minecraft:leather_boots", "after": 5}
+{"key": "key.jump", "down": true}
+{"until": "z>39.4", "timeout": 1200}
+{"key": "key.jump", "down": false}
+{"until": "z>49.0", "timeout": 1200}
+{"until": "z>53.5", "timeout": 1200}
+{"until": "z>55.4", "timeout": 600}
+{"key": "key.jump", "down": true}
+{"until": "z>57.1", "timeout": 600}
+{"key": "key.left", "down": true}
+{"until": "x>1.25", "timeout": 400}
+{"key": "key.left", "down": false}
+{"until": "z>59.4", "timeout": 800}
+{"key": "key.jump", "down": false}
+{"until": "z>61.5", "timeout": 400}
+{"key": "key.forward", "down": false}
+{"wait": 20}
+{"server": "tp golem 0.5 -60 58.5 0 0", "after": 10}
+{"wait": 40}
+{"server": "tp golem 0.5 -60 61.5 0 0", "after": 10}
+{"server": "tp golem 0.5 -60 46.2 0 0", "after": 10}
+{"key": "key.forward", "down": true}
+{"wait": 12}
+{"key": "key.forward", "down": false}
+{"key": "key.jump", "down": true}
+{"wait": 15}
+{"key": "key.jump", "down": false}
+{"wait": 5}
+{"key": "key.sneak", "down": true}
+{"wait": 20}
+{"key": "key.sneak", "down": false}
+{"wait": 10}
+{"server": "tp golem 0.5 -52 25.5 0 0", "after": 10}
+{"until": "onGround", "timeout": 200}
+{"wait": 40}
+{"server": "tp golem 0.5 -60 29.5 180 0", "after": 10}
+{"key": "key.forward", "down": true}
+{"wait": 40}
+{"key": "key.forward", "down": false}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 30}
+{"server": "tp golem 0.5 -60 33.0 180 0", "after": 10}
+{"key": "key.forward", "down": true}
+{"key": "key.sprint", "down": true}
+{"wait": 120}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 20}

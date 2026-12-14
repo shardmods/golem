@@ -1,0 +1,25 @@
+{"meta": {"world": "flat"}}
+// Camel: Camel.travel / dash (jump bar), sitting, its two-seat attachment points.
+{"wait": 40}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 10}
+{"server": "summon minecraft:camel 0.5 -60 3.5 {Tame:1b,NoAI:1b,Rotation:[0f,0f],equipment:{saddle:{id:\"minecraft:saddle\",count:1}}}", "after": 10}
+{"wait": 20}
+{"lookat": [0.5, -58.8, 3.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "riding", "timeout": 80}
+{"server": "data merge entity @e[type=minecraft:camel,limit=1] {NoAI:0b}", "after": 5}
+{"wait": 20}
+{"key": "key.forward", "down": true}
+{"wait": 40}
+{"turn": [300, 0], "ticks": 20}
+{"key": "key.sprint", "down": true}
+{"wait": 30}
+{"tap": "key.jump", "ticks": 8}
+{"wait": 50}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 20}
+{"tap": "key.sneak", "ticks": 2}
+{"until": "!riding", "timeout": 80}
+{"wait": 30}

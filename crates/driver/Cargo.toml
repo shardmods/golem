@@ -1,0 +1,31 @@
+[package]
+name = "golem-driver"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "golem_driver"
+
+[[bin]]
+name = "golem"
+path = "src/bin/golem.rs"
+
+[dependencies]
+golem = { path = "../../golem" }
+golem-proto = { path = "../proto" }
+golem-client = { path = "../client" }
+golem-world = { path = "../world" }
+golem-sim = { path = "../sim" }
+golem-math = { path = "../math" }
+golem-item = { path = "../item" }
+golem-auth = { path = "../auth" }
+ureq = { version = "2", default-features = false, features = ["tls"] }
+sha1 = "0.10"
+idna = "1"
+mio = { version = "1", features = ["os-poll", "net", "os-ext"] }
+libc = "0.2"
+serde_json = "1"
+
+[dev-dependencies]
+sha1 = "0.10"
+flate2 = { version = "1", default-features = false, features = ["zlib"] }

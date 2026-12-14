@@ -1,0 +1,104 @@
+{"meta": {"world": "flat", "timeout": 400}}
+// commands with selectors and signed (message) arguments, then typing with completion popups, Tab, history
+{"wait": 40}
+{"server": "summon minecraft:armor_stand 2 -60 2 {NoGravity:1b}", "after": 5}
+{"cmd": "say @e[type=minecraft:player,limit=1] hello", "after": 2}
+{"cmd": "tp @s @p", "after": 2}
+{"cmd": "effect give @a[distance=..5,gamemode=survival] minecraft:speed 1", "after": 2}
+{"cmd": "kill @e[type=!minecraft:player,distance=..2]", "after": 2}
+{"cmd": "msg @s[name=golem] hi there", "after": 2}
+{"cmd": "me waves at @e[type=armor_stand,sort=nearest]", "after": 2}
+{"cmd": "tellraw @s {\"text\":\"hi\",\"color\":\"gold\"}", "after": 2}
+{"cmd": "execute as @s at @s run say nested @s", "after": 2}
+{"cmd": "give @s minecraft:stone[minecraft:custom_name='\"x\"'] 2", "after": 2}
+{"cmd": "setblock ~ ~-1 ~2 minecraft:oak_stairs[facing=east]", "after": 2}
+{"cmd": "scoreboard objectives add kills minecraft.killed:minecraft.zombie", "after": 2}
+{"cmd": "say @e[type=armor_stand,nbt={NoGravity:1b},limit=1,sort=furthest]", "after": 2}
+{"cmd": "say @e[tag=!foo,scores={kills=0..},x=0,dx=5]", "after": 2}
+// typing: completions, Tab, popup, Escape
+{"tap": "key.command", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"type": "gam"}
+{"wait": 5}
+{"rawtap": 258}
+{"wait": 5}
+{"type": " cr"}
+{"wait": 5}
+{"rawtap": 258}
+{"wait": 5}
+{"rawtap": 257}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.command", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"type": "give @"}
+{"wait": 5}
+{"rawtap": 264}
+{"wait": 3}
+{"rawtap": 258}
+{"wait": 3}
+{"type": " minecraft:dia"}
+{"wait": 5}
+{"rawtap": 256}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.command", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"type": "setblock ~ ~ ~1 minecraft:oak_"}
+{"wait": 5}
+{"rawtap": 258}
+{"wait": 3}
+{"rawtap": 256}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.command", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"type": "team "}
+{"wait": 5}
+{"type": "add red"}
+{"wait": 3}
+{"rawtap": 257}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.command", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"type": "team join "}
+{"wait": 10}
+{"rawtap": 258}
+{"wait": 5}
+{"type": " @s"}
+{"wait": 3}
+{"rawtap": 257}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.command", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"type": "particle minecraft:fl"}
+{"wait": 5}
+{"rawtap": 258}
+{"wait": 3}
+{"type": " ~ ~1 ~"}
+{"wait": 3}
+{"rawtap": 257}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.command", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"type": "teammsg go "}
+{"wait": 3}
+{"type": "@a"}
+{"wait": 3}
+{"rawtap": 257}
+{"until": "noScreen", "timeout": 40}
+{"wait": 20}

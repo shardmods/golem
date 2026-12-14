@@ -1,0 +1,13 @@
+name: GolemSync
+version: 1.0
+main: golem.sync.GolemSync
+api-version: "1.21"
+depend: [packetevents]
+description: Runs a replayed script's console steps on the client tick they were recorded on.
+commands:
+  golemsync:
+    description: "golemsync arm <player> <schedule file> | golemsync count <player>"
+    permission: golemsync.use
+permissions:
+  golemsync.use:
+    default: op

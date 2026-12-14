@@ -1,0 +1,1 @@
+{"token_type":"bearer","expires_in":3600,"scope":"XboxLive.signin offline_access","access_token":"FAKE-MSA-ACCESS-TOKEN","refresh_token":"FAKE-MSA-REFRESH-TOKEN-2","user_id":"fakeuserid"}

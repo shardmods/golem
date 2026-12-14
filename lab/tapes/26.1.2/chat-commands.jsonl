@@ -1,0 +1,36 @@
+{"meta": {"world": "flat"}}
+{"wait": 40}
+{"chat": "hello world"}
+{"chat": "second message with unicode: caf\u00e9 \u2603"}
+{"cmd": "say hi from golem", "after": 2}
+{"cmd": "time query daytime", "after": 2}
+{"cmd": "gamemode creative", "after": 2}
+{"cmd": "gamemode spectator", "after": 2}
+{"cmd": "gamemode adventure", "after": 2}
+{"cmd": "gamemode survival", "after": 2}
+{"cmd": "give @s minecraft:diamond 3", "after": 2}
+{"cmd": "effect give @s minecraft:speed 10 1", "after": 2}
+{"cmd": "tp @s 5 -60 5", "after": 2}
+{"cmd": "tp @s ~ ~10 ~ 45 -30", "after": 40}
+{"cmd": "doesnotexist foo", "after": 2}
+{"cmd": "msg golem whisper to self", "after": 2}
+{"cmd": "me waves", "after": 2}
+{"cmd": "effect clear @s", "after": 2}
+{"cmd": "xp add @s 5 levels", "after": 2}
+{"cmd": "clear @s", "after": 2}
+{"chat": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+{"tap": "key.command", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"type": "tp @s 0 "}
+{"wait": 10}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"tap": "key.chat", "ticks": 1}
+{"until": "screen:ChatScreen", "timeout": 40}
+{"wait": 2}
+{"rawtap": 265}
+{"wait": 2}
+{"rawtap": 257}
+{"until": "noScreen", "timeout": 40}
+{"wait": 20}

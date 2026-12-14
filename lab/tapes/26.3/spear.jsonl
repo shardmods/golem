@@ -1,0 +1,63 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "summon minecraft:zombie 0.5 -60 3.5 {NoAI:1b,Rotation:[180f,0f],Health:200f,attributes:[{id:\"minecraft:max_health\",base:200}]}", "after": 2}
+{"server": "summon minecraft:cow 3.5 -60 6.5 {NoAI:1b}", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:copper_spear", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:iron_spear", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:diamond_spear", "after": 2}
+{"wait": 5}
+{"note": "spear: stab (attack) at a zombie"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.0, 3.5], "ticks": 8}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 25}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 3}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 25}
+{"note": "spear: stab at air and at a block"}
+{"look": [0, -30], "ticks": 6}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 20}
+{"lookat": [2.5, -60.0, 1.5], "ticks": 8}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 20}
+{"note": "spear: charge (use) standing"}
+{"lookat": [0.5, -59.0, 3.5], "ticks": 8}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 15}
+{"note": "spear: charge while moving toward the zombie"}
+{"server": "tp golem 0.5 -60 -6.5 0 0", "after": 20}
+{"key": "key.forward", "down": true}
+{"key": "key.sprint", "down": true}
+{"key": "key.use", "down": true}
+{"wait": 35}
+{"key": "key.use", "down": false}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 20}
+{"note": "other spears"}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 20}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.0, 3.5], "ticks": 8}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 25}
+{"key": "key.use", "down": true}
+{"wait": 20}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.0, 3.5], "ticks": 8}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 25}
+{"key": "key.use", "down": true}
+{"wait": 12}
+{"key": "key.use", "down": false}
+{"wait": 10}

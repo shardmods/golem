@@ -1,0 +1,39 @@
+{"meta": {"world": "flat"}}
+// Bundles in the inventory: insert stacks with left clicks, take one out with right clicks, scroll the
+// selection while hovering the bundle, leave it (onStopHovering), shift-click it.
+{"wait": 40}
+{"server": "give golem minecraft:bundle 1", "after": 3}
+{"server": "give golem minecraft:dirt 10", "after": 3}
+{"server": "give golem minecraft:stone 5", "after": 3}
+{"server": "give golem minecraft:oak_planks 3", "after": 3}
+{"wait": 10}
+{"tap": "key.inventory"}
+{"until": "screen:InventoryScreen", "timeout": 40}
+{"wait": 5}
+{"click": {"slot": 37}}
+{"click": {"slot": 36}}
+{"click": {"slot": 38}}
+{"click": {"slot": 36}}
+{"click": {"slot": 39}}
+{"click": {"slot": 36}}
+{"wait": 2}
+{"hover": 36}
+{"wait": 2}
+{"scroll": -1}
+{"wait": 2}
+{"scroll": -1}
+{"wait": 2}
+{"hover": 20}
+{"wait": 2}
+{"hover": 36}
+{"scroll": 1}
+{"wait": 2}
+{"click": {"slot": 36}}
+{"click": {"slot": 20, "button": 1}}
+{"click": {"slot": 21, "button": 1}}
+{"click": {"slot": 22}}
+{"click": {"slot": 22, "shift": true}}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}

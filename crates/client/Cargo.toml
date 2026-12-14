@@ -1,0 +1,21 @@
+[package]
+name = "golem-client"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+golem = { path = "../../golem" }
+golem-world = { path = "../world" }
+golem-proto = { path = "../proto" }
+golem-math = { path = "../math" }
+golem-item = { path = "../item" }
+golem-menu = { path = "../menu" }
+golem-sim = { path = "../sim" }
+golem-auth = { path = "../auth", default-features = false }
+rsa = "0.9"
+sha1 = "0.10"
+md-5 = "0.10"
+rand = "0.8"
+
+[dev-dependencies]
+flate2 = "1"

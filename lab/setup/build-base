@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Builds (or refreshes) the lab's base image on boat: JDK 25, Xvfb + Mesa llvmpipe, the vanilla client and
+# server of every version, and the world templates. Run from the repo root on a machine with the boat CLI.
+#
+#   lab/setup/build-base                 new sandbox from scratch
+#   lab/setup/build-base --resume ID     refresh an existing (stopped) base: reinstalls nothing that is there,
+#                                        rebuilds the world templates
+#   WORLDS_ONLY="26.2" ...               limit which versions get their worlds rebuilt
+#
+# The result is the stopped sandbox `golem-lab-base` (lab/record forks it) and, if the account has a free
+# saved-snapshot slot, the saved snapshot `golem-lab` (lab/record prefers it).
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+VERSIONS="${VERSIONS:-26.2 26.1.2 26.3}"
+if [ "${1:-}" = "--resume" ]; then
+  S="$2"
+  boat resume "$S" --json > /dev/null
+else
+  S="$(boat new --name golem-lab-base --type default --json | python3 -c 'import sys,json
+for l in sys.stdin:
+    o=json.loads(l)
+    if o.get("event")=="ready": print(o["id"])')"
+fi
+echo "base sandbox: $S"
+for i in $(seq 60); do boat exec "$S" -- true > /dev/null 2>&1 && break; sleep 3; done
+tmp="$(mktemp -d)"
+tar -czf "$tmp/lab.tgz" lab/sandbox lab/worlds lab/setup
+boat scp "$tmp/lab.tgz" "$S:/home/user/lab.tgz" > /dev/null
+cat > "$tmp/remote.sh" <<'REMOTE'
+set -uo pipefail
+cd /home/user && tar -xzf lab.tgz && cd lab && chmod +x sandbox/*.sh
+if ! command -v Xvfb > /dev/null; then
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libgl1 libegl1 \
+    mesa-vulkan-drivers libvulkan1 libopenal1 libxrandr2 libxcursor1 libxi6 libxinerama1 libxxf86vm1 libxtst6 x11-utils
+fi
+python3 setup/install.py jdk
+python3 setup/install.py version $VERSIONS
+port=25580
+for v in ${WORLDS_ONLY:-$VERSIONS}; do
+  port=$((port + 1))
+  ( for p in flat course default; do
+      for try in 1 2 3; do PORT=$port sandbox/mkworld.sh "$v" "$p" && break; echo "retrying $v/$p"; done
+    done ) > "mkworld-$v.log" 2>&1 &
+done
+wait
+tail -n 3 mkworld-*.log
+echo BASE-DONE
+REMOTE
+boat scp "$tmp/remote.sh" "$S:/home/user/remote.sh" > /dev/null
+boat exec "$S" --detach -- bash -c "VERSIONS='$VERSIONS' WORLDS_ONLY='${WORLDS_ONLY:-}' bash /home/user/remote.sh > /home/user/build-base.log 2>&1" > /dev/null
+echo "building (log: /home/user/build-base.log on $S) ..."
+until boat exec "$S" -- grep -q BASE-DONE /home/user/build-base.log > /dev/null 2>&1; do sleep 15; done
+boat exec "$S" -- tail -n 12 /home/user/build-base.log | python3 -c 'import sys,json; print(json.load(sys.stdin)["stdout"])'
+boat rename "$S" golem-lab-base > /dev/null
+boat snapshot "$S" golem-lab > /dev/null 2>&1 && echo "saved snapshot golem-lab" \
+  || echo "could not save the snapshot golem-lab (no free saved-snapshot slot?); lab/record will fork $S instead"
+boat stop "$S" > /dev/null
+echo "base $S stopped"

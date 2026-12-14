@@ -1,0 +1,35 @@
+{"meta": {"world": "flat", "timeout": 600}}
+{"wait": 40}
+{"server": "item replace entity golem armor.chest with minecraft:elytra", "after": 5}
+{"server": "give golem minecraft:firework_rocket 16", "after": 5}
+{"server": "effect give golem minecraft:resistance 600 4 true", "after": 5}
+{"wait": 10}
+{"server": "tp golem 0.5 60 0.5 0 0", "after": 10}
+{"wait": 6}
+{"tap": "key.jump", "ticks": 1}
+{"until": "fallFlying", "timeout": 60}
+{"look": [0, 10], "ticks": 5}
+{"wait": 20}
+{"turn": [300, 0], "ticks": 20}
+{"wait": 10}
+{"tap": "key.use", "ticks": 1}
+{"wait": 30}
+{"look": [90, -25], "ticks": 15}
+{"wait": 20}
+{"tap": "key.use", "ticks": 1}
+{"wait": 20}
+{"turn": [-500, 150], "ticks": 25}
+{"wait": 20}
+{"look": [180, 35], "ticks": 10}
+{"until": "onGround", "timeout": 1500}
+{"wait": 20}
+{"look": [0, -30], "ticks": 5}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 4}
+{"tap": "key.jump", "ticks": 1}
+{"wait": 2}
+{"tap": "key.use", "ticks": 1}
+{"wait": 40}
+{"look": [0, 40], "ticks": 10}
+{"until": "onGround", "timeout": 1500}
+{"wait": 20}

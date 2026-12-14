@@ -1,0 +1,16 @@
+# Run on every template world (server console syntax, no leading slash).
+gamerule advance_time false
+gamerule advance_weather false
+gamerule spawn_mobs false
+gamerule spawn_monsters false
+gamerule spawn_patrols false
+gamerule spawn_phantoms false
+gamerule spawn_wandering_traders false
+gamerule spawn_wardens false
+gamerule respawn_radius 0
+gamerule random_tick_speed 0
+gamerule spread_vines false
+gamerule mob_griefing false
+gamerule show_advancement_messages false
+time set 6000
+weather clear

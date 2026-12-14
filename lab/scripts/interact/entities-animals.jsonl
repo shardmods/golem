@@ -1,0 +1,117 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "summon minecraft:cow 0.5 -60 2.5 {NoAI:1b,Rotation:[180f,0f]}", "after": 2}
+{"server": "summon minecraft:cow 2.5 -60 2.5 {NoAI:1b,Rotation:[180f,0f]}", "after": 2}
+{"server": "summon minecraft:cow -1.5 -60 2.5 {NoAI:1b,Age:-24000,Rotation:[180f,0f]}", "after": 2}
+{"server": "summon minecraft:sheep -1.5 -60 -1.5 {NoAI:1b,Color:14b}", "after": 2}
+{"server": "summon minecraft:pig 2.5 -60 -1.5 {NoAI:1b}", "after": 2}
+{"server": "summon minecraft:horse 0.5 -60 -2.5 {NoAI:1b,Tame:1b}", "after": 2}
+{"server": "setblock -2 -60 0 minecraft:oak_fence", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:wheat 16", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:bucket", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:lead 2", "after": 2}
+{"server": "item replace entity golem hotbar.3 with minecraft:name_tag[custom_name=\"Bob\"]", "after": 2}
+{"server": "item replace entity golem hotbar.4 with minecraft:shears", "after": 2}
+{"server": "item replace entity golem hotbar.5 with minecraft:saddle 2", "after": 2}
+{"server": "item replace entity golem hotbar.6 with minecraft:carrot_on_a_stick", "after": 2}
+{"server": "item replace entity golem hotbar.7 with minecraft:name_tag", "after": 2}
+{"server": "item replace entity golem hotbar.8 with minecraft:bowl", "after": 2}
+{"wait": 5}
+{"note": "feed and breed cows"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [2.5, -59.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [0.5, -59.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "feed a baby cow"}
+{"lookat": [-1.5, -59.6, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "milk a cow"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -59.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "bucket on a baby cow (no milk)"}
+{"server": "item replace entity golem hotbar.1 with minecraft:bucket", "after": 3}
+{"lookat": [-1.5, -59.6, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "lead on a cow, then tie it to the fence"}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [-1.5, -59.5, 0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "lead on the fence with nothing leashed"}
+{"lookat": [-1.5, -59.5, 0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "named name tag on the sheep; blank name tag on the pig"}
+{"tap": "key.hotbar.4", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.0, -59.3, -1.0], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.8", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.0, -59.5, -1.0], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "shear the sheep, then shear it again (sheared)"}
+{"tap": "key.hotbar.5", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.0, -59.3, -1.0], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [-1.0, -59.3, -1.0], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "saddle the pig and the horse"}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.0, -59.5, -1.0], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [0.5, -59.0, -2.0], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "bowl on a cow (nothing), empty hand on a cow"}
+{"tap": "key.hotbar.9", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -59.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.8 with minecraft:air", "after": 3}
+{"lookat": [2.5, -59.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "ride the saddled pig and dismount"}
+{"tap": "key.hotbar.7", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.0, -59.5, -1.0], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 15}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.sneak", "ticks": 3}
+{"wait": 20}
+{"note": "sneak + use on an animal"}
+{"key": "key.sneak", "down": true}
+{"lookat": [0.5, -59.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"key": "key.sneak", "down": false}
+{"wait": 5}

@@ -1,0 +1,58 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:trident", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:trident[enchantments={riptide:3}]", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:trident[enchantments={loyalty:3}]", "after": 2}
+{"wait": 5}
+{"note": "trident: hold 15 ticks and throw"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"look": [0, -10], "ticks": 6}
+{"key": "key.use", "down": true}
+{"wait": 15}
+{"key": "key.use", "down": false}
+{"wait": 30}
+{"note": "trident (loyalty): short hold, no throw; then a throw that returns"}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 5}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"key": "key.use", "down": true}
+{"wait": 14}
+{"key": "key.use", "down": false}
+{"wait": 80}
+{"note": "riptide on dry land: cannot start using"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 15}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "riptide in water"}
+{"server": "fill -2 -61 -2 2 -60 2 minecraft:water", "after": 20}
+{"look": [0, -40], "ticks": 6}
+{"key": "key.use", "down": true}
+{"wait": 15}
+{"key": "key.use", "down": false}
+{"wait": 60}
+{"server": "fill -2 -61 -2 2 -60 2 minecraft:air", "after": 2}
+{"server": "fill -2 -61 -2 2 -61 2 minecraft:grass_block", "after": 2}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 20}
+{"note": "riptide in rain"}
+{"server": "weather rain", "after": 40}
+{"look": [90, -45], "ticks": 6}
+{"key": "key.use", "down": true}
+{"wait": 15}
+{"key": "key.use", "down": false}
+{"wait": 60}
+{"note": "riptide in rain, released too early"}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 20}
+{"key": "key.use", "down": true}
+{"wait": 6}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"server": "weather clear", "after": 10}

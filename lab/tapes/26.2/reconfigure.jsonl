@@ -1,0 +1,14 @@
+{"meta": {"world": "flat", "devCommands": true, "timeout": 300}}
+// play -> configuration -> play round trip (vanilla dev command debugconfig, run on the console)
+{"wait": 40}
+{"chat": "before reconfiguration"}
+{"away": true}
+{"server": "debugconfig config golem", "after": 60}
+{"server": "debugconfig unconfig b2a2b2f8-13ef-367c-8aa7-7e6a37f8254c", "after": 1}
+{"until": "inWorld", "timeout": 600}
+{"away": false}
+{"wait": 40}
+{"chat": "after reconfiguration"}
+{"cmd": "say back", "after": 10}
+{"tap": "key.jump"}
+{"wait": 40}

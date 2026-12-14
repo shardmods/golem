@@ -1,0 +1,364 @@
+B AirBlock Block concrete
+B AmethystBlock Block concrete
+B AmethystClusterBlock AmethystBlock concrete getStateForPlacement:5 canSurvive:5 updateShape:18
+B AnvilBlock FallingBlock concrete getStateForPlacement:3 useWithoutItem:10
+B FallingBlock Block abstract updateShape:13
+B AttachedStemBlock VegetationBlock concrete updateShape:19
+B VegetationBlock Block abstract canSurvive:4 updateShape:14
+B AzaleaBlock VegetationBlock concrete
+B BambooSaplingBlock Block concrete canSurvive:3 updateShape:18
+B BambooStalkBlock Block concrete getStateForPlacement:21 canSurvive:3 updateShape:18
+B BannerBlock AbstractBannerBlock concrete getStateForPlacement:3 canSurvive:3 updateShape:14
+B AbstractBannerBlock BaseEntityBlock abstract
+B BaseEntityBlock Block abstract
+B BarrelBlock BaseEntityBlock concrete getStateForPlacement:3 useWithoutItem:11
+B BarrierBlock Block concrete getStateForPlacement:3 updateShape:16
+B BaseCoralFanBlock BaseCoralPlantTypeBlock concrete
+B BaseCoralPlantTypeBlock Block abstract getStateForPlacement:4 canSurvive:4 updateShape:18
+B BaseCoralPlantBlock BaseCoralPlantTypeBlock concrete
+B BaseCoralWallFanBlock BaseCoralFanBlock concrete getStateForPlacement:17 canSurvive:6 updateShape:16
+B BeaconBlock BaseEntityBlock concrete useWithoutItem:10
+B BedBlock HorizontalDirectionalBlock concrete getStateForPlacement:9 updateShape:18 setPlacedBy:5 useWithoutItem:40
+B HorizontalDirectionalBlock Block abstract
+B BeehiveBlock BaseEntityBlock concrete getStateForPlacement:3 updateShape:16 useItemOn:53
+B BeetrootBlock CropBlock concrete
+B CropBlock VegetationBlock concrete canSurvive:3
+B BellBlock BaseEntityBlock concrete getStateForPlacement:35 canSurvive:6 updateShape:30 useWithoutItem:5
+B BigDripleafBlock HorizontalDirectionalBlock concrete getStateForPlacement:8 canSurvive:5 updateShape:22
+B BigDripleafStemBlock HorizontalDirectionalBlock concrete canSurvive:6 updateShape:20
+B BlastFurnaceBlock AbstractFurnaceBlock concrete
+B AbstractFurnaceBlock BaseEntityBlock abstract getStateForPlacement:3 useWithoutItem:9
+B BonemealableFeaturePlacerBlock Block concrete
+B BrewingStandBlock BaseEntityBlock concrete useWithoutItem:10
+B BrushableBlock BaseEntityBlock concrete updateShape:13
+B BubbleColumnBlock Block concrete canSurvive:4 updateShape:19
+B BuddingAmethystBlock AmethystBlock concrete
+B BushBlock VegetationBlock concrete
+B ButtonBlock FaceAttachedHorizontalDirectionalBlock concrete useWithoutItem:10 getDirectSignal:3 ownSignal:3
+B FaceAttachedHorizontalDirectionalBlock HorizontalDirectionalBlock abstract getStateForPlacement:18 canSurvive:3 updateShape:14
+B CactusBlock Block concrete canSurvive:11 updateShape:16
+B CactusFlowerBlock VegetationBlock concrete
+B CakeBlock Block concrete canSurvive:3 updateShape:14 useWithoutItem:15 useItemOn:21
+B CalibratedSculkSensorBlock SculkSensorBlock concrete getStateForPlacement:3 getSignal:3
+B SculkSensorBlock BaseEntityBlock concrete getStateForPlacement:5 updateShape:16 getDirectSignal:3 ownSignal:3
+B CampfireBlock BaseEntityBlock concrete getStateForPlacement:10 updateShape:18 useItemOn:23
+B CandleBlock AbstractCandleBlock concrete getStateForPlacement:10 canBeReplaced:5 canSurvive:3 updateShape:16 useItemOn:16
+B AbstractCandleBlock Block abstract
+B CandleCakeBlock AbstractCandleBlock concrete canSurvive:3 updateShape:14 useWithoutItem:10 useItemOn:18
+B CarpetBlock Block concrete canSurvive:3 updateShape:14
+B CarrotBlock CropBlock concrete
+B CartographyTableBlock Block concrete useWithoutItem:10
+B CarvedPumpkinBlock HorizontalDirectionalBlock concrete getStateForPlacement:3
+B CauldronBlock AbstractCauldronBlock concrete
+B AbstractCauldronBlock Block abstract useItemOn:12
+B CaveVinesBlock GrowingPlantHeadBlock concrete useWithoutItem:5
+B GrowingPlantHeadBlock GrowingPlantBlock abstract updateShape:31
+B GrowingPlantBlock Block abstract getStateForPlacement:6 canSurvive:9
+B CaveVinesPlantBlock GrowingPlantBodyBlock concrete useWithoutItem:5
+B GrowingPlantBodyBlock GrowingPlantBlock abstract canBeReplaced:4 updateShape:25
+B CeilingHangingSignBlock SignBlock concrete getStateForPlacement:30 canSurvive:3 updateShape:14 useItemOn:14
+B SignBlock BaseEntityBlock abstract updateShape:16 useWithoutItem:26 useItemOn:35
+B ChainBlock RotatedPillarBlock concrete getStateForPlacement:5 updateShape:16
+B RotatedPillarBlock Block concrete getStateForPlacement:3
+B ChestBlock AbstractChestBlock concrete getStateForPlacement:20 updateShape:28 useWithoutItem:14
+B AbstractChestBlock BaseEntityBlock abstract
+B ChiseledBookShelfBlock BaseEntityBlock concrete getStateForPlacement:3 useWithoutItem:19 useItemOn:29
+B ChorusFlowerBlock Block concrete canSurvive:27 updateShape:16
+B ChorusPlantBlock PipeBlock concrete getStateForPlacement:3 canSurvive:21 updateShape:20
+B PipeBlock Block abstract
+B CocoaBlock HorizontalDirectionalBlock concrete getStateForPlacement:16 canSurvive:4 updateShape:14
+B ColoredFallingBlock FallingBlock concrete
+B CommandBlock BaseEntityBlock concrete getStateForPlacement:3 setPlacedBy:14 useWithoutItem:10
+B ComparatorBlock DiodeBlock concrete updateShape:14 useWithoutItem:15
+B DiodeBlock HorizontalDirectionalBlock abstract getStateForPlacement:3 canSurvive:4 setPlacedBy:5 getSignal:3 getDirectSignal:3 ownSignal:3
+B ComposterBlock Block concrete useWithoutItem:11 useItemOn:23
+B ConcretePowderBlock FallingBlock concrete getStateForPlacement:6 updateShape:14
+B ConduitBlock BaseEntityBlock concrete getStateForPlacement:4 updateShape:16
+B CopperBulbBlock Block concrete
+B CopperChestBlock ChestBlock concrete getStateForPlacement:4 updateShape:20
+B CopperGolemStatueBlock BaseEntityBlock concrete getStateForPlacement:6 updateShape:16 useItemOn:16
+B CoralBlock Block concrete getStateForPlacement:7 updateShape:16
+B CoralFanBlock BaseCoralFanBlock concrete updateShape:21
+B CoralPlantBlock BaseCoralPlantTypeBlock concrete updateShape:21
+B CoralWallFanBlock BaseCoralWallFanBlock concrete updateShape:21
+B CrafterBlock BaseEntityBlock concrete getStateForPlacement:12 setPlacedBy:5 useWithoutItem:9
+B CraftingTableBlock Block concrete useWithoutItem:10
+B CreakingHeartBlock BaseEntityBlock concrete getStateForPlacement:3 updateShape:13
+B CryingObsidianBlock Block concrete
+B DaylightDetectorBlock BaseEntityBlock concrete useWithoutItem:16 ownSignal:3
+B DecoratedPotBlock BaseEntityBlock concrete getStateForPlacement:7 updateShape:16 useWithoutItem:12 useItemOn:44
+B DetectorRailBlock BaseRailBlock concrete getDirectSignal:7 ownSignal:3
+B BaseRailBlock Block abstract getStateForPlacement:8 canSurvive:3 updateShape:16
+B DirtPathBlock Block concrete getStateForPlacement:5 canSurvive:4 updateShape:16
+B DispenserBlock BaseEntityBlock concrete getStateForPlacement:3 useWithoutItem:10
+B DoorBlock Block concrete getStateForPlacement:15 canSurvive:5 updateShape:21 setPlacedBy:3 useWithoutItem:11
+B DoublePlantBlock VegetationBlock concrete getStateForPlacement:5 canSurvive:8 updateShape:21 setPlacedBy:4
+B DragonEggBlock FallingBlock concrete useWithoutItem:6
+B DriedGhastBlock HorizontalDirectionalBlock concrete getStateForPlacement:5 updateShape:16 setPlacedBy:6
+B DropExperienceBlock Block concrete
+B DropperBlock DispenserBlock concrete
+B DryVegetationBlock VegetationBlock concrete
+B EnchantingTableBlock BaseEntityBlock concrete useWithoutItem:9
+B EndGatewayBlock BaseEntityBlock concrete
+B EndPortalBlock BaseEntityBlock concrete
+B EndPortalFrameBlock Block concrete getStateForPlacement:3
+B EndRodBlock RodBlock concrete getStateForPlacement:7
+B RodBlock DirectionalBlock abstract
+B DirectionalBlock Block abstract
+B EnderChestBlock AbstractChestBlock concrete getStateForPlacement:6 updateShape:16 useWithoutItem:22
+B EyeblossomBlock FlowerBlock concrete
+B FlowerBlock VegetationBlock concrete
+B FarmlandBlock Block concrete getStateForPlacement:5 canSurvive:4 updateShape:16
+B FenceBlock CrossCollisionBlock concrete getStateForPlacement:19 updateShape:23 useWithoutItem:5
+B CrossCollisionBlock Block abstract
+B FenceGateBlock HorizontalDirectionalBlock concrete getStateForPlacement:10 updateShape:18 useWithoutItem:21
+B FireBlock BaseFireBlock concrete getStateForPlacement:3 canSurvive:4 updateShape:12
+B BaseFireBlock Block abstract getStateForPlacement:3
+B FireflyBushBlock VegetationBlock concrete
+B FlowerBedBlock VegetationBlock concrete getStateForPlacement:3 canBeReplaced:3
+B FlowerPotBlock Block concrete updateShape:14 useWithoutItem:16 useItemOn:27
+B FrogspawnBlock Block concrete canSurvive:3 updateShape:14
+B FrostedIceBlock IceBlock concrete
+B IceBlock HalfTransparentBlock concrete
+B HalfTransparentBlock Block concrete
+B FurnaceBlock AbstractFurnaceBlock concrete
+B GlazedTerracottaBlock HorizontalDirectionalBlock concrete getStateForPlacement:3
+B GlowLichenBlock MultifaceSpreadeableBlock concrete
+B MultifaceSpreadeableBlock MultifaceBlock abstract
+B MultifaceBlock Block concrete getStateForPlacement:10 canBeReplaced:3 canSurvive:15 updateShape:22
+B GrassBlock SpreadingSnowyBlock concrete
+B SpreadingSnowyBlock SnowyBlock abstract
+B SnowyBlock Block concrete getStateForPlacement:4 updateShape:14
+B GrindstoneBlock FaceAttachedHorizontalDirectionalBlock concrete canSurvive:3 useWithoutItem:10
+B HangingMossBlock Block concrete canSurvive:3 updateShape:16
+B HangingRootsBlock Block concrete getStateForPlacement:9 canSurvive:5 updateShape:20
+B HayBlock RotatedPillarBlock concrete
+B HeavyCoreBlock Block concrete getStateForPlacement:4 updateShape:16
+B HoneyBlock HalfTransparentBlock concrete
+B HopperBlock BaseEntityBlock concrete getStateForPlacement:4 useWithoutItem:10
+B HugeMushroomBlock Block concrete getStateForPlacement:11 updateShape:14
+B InfestedBlock Block concrete
+B InfestedRotatedPillarBlock InfestedBlock concrete getStateForPlacement:3
+B IronBarsBlock CrossCollisionBlock concrete getStateForPlacement:19 updateShape:21
+B JigsawBlock Block concrete getStateForPlacement:11 useWithoutItem:10
+B JukeboxBlock BaseEntityBlock concrete setPlacedBy:7 useWithoutItem:10 useItemOn:17 ownSignal:3
+B KelpBlock GrowingPlantHeadBlock concrete getStateForPlacement:4
+B KelpPlantBlock GrowingPlantBodyBlock concrete
+B LadderBlock Block concrete getStateForPlacement:24 canSurvive:4 updateShape:20
+B LanternBlock Block concrete getStateForPlacement:14 canSurvive:4 updateShape:18
+B LavaCauldronBlock AbstractCauldronBlock concrete
+B LayeredCauldronBlock AbstractCauldronBlock concrete
+B LeafLitterBlock VegetationBlock concrete getStateForPlacement:3 canBeReplaced:3 canSurvive:4
+B LecternBlock BaseEntityBlock concrete getStateForPlacement:14 useWithoutItem:13 useItemOn:17 getDirectSignal:3 ownSignal:3
+B LeverBlock FaceAttachedHorizontalDirectionalBlock concrete useWithoutItem:14 getDirectSignal:3 ownSignal:3
+B LightBlock Block concrete updateShape:16 useWithoutItem:10
+B LightningRodBlock RodBlock concrete getStateForPlacement:5 updateShape:16 getDirectSignal:3 ownSignal:3
+B LilyPadBlock VegetationBlock concrete
+B LiquidBlock Block concrete updateShape:20
+B LoomBlock HorizontalDirectionalBlock concrete getStateForPlacement:3 useWithoutItem:10
+B MagmaBlock Block concrete
+B MangroveLeavesBlock TintedParticleLeavesBlock concrete
+B TintedParticleLeavesBlock LeavesBlock concrete
+B LeavesBlock Block abstract getStateForPlacement:5 updateShape:21
+B MangrovePropaguleBlock SaplingBlock concrete getStateForPlacement:5 canSurvive:3 updateShape:18
+B SaplingBlock VegetationBlock concrete
+B MangroveRootsBlock Block concrete getStateForPlacement:5 updateShape:16
+B MossyCarpetBlock Block concrete getStateForPlacement:3 canSurvive:4 updateShape:17 setPlacedBy:9
+B MovingPistonBlock BaseEntityBlock concrete useWithoutItem:10
+B MudBlock Block concrete
+B MushroomBlock VegetationBlock concrete canSurvive:5
+B MyceliumBlock SpreadingSnowyBlock concrete
+B NetherFungusBlock VegetationBlock concrete
+B NetherPortalBlock Block concrete updateShape:17
+B NetherRootsBlock VegetationBlock concrete
+B NetherSproutsBlock VegetationBlock concrete
+B NetherWartBlock VegetationBlock concrete
+B NetherrackBlock Block concrete
+B NoteBlock Block concrete getStateForPlacement:3 updateShape:15 useWithoutItem:10 useItemOn:13
+B NyliumBlock Block concrete
+B ObserverBlock DirectionalBlock concrete getStateForPlacement:3 updateShape:16 getSignal:3 getDirectSignal:3 ownSignal:3
+B PiglinWallSkullBlock WallSkullBlock concrete
+B WallSkullBlock AbstractSkullBlock concrete getStateForPlacement:18
+B AbstractSkullBlock BaseEntityBlock abstract getStateForPlacement:3
+B PistonBaseBlock DirectionalBlock concrete getStateForPlacement:3 setPlacedBy:5
+B PistonHeadBlock DirectionalBlock concrete canSurvive:4 updateShape:14
+B PitcherCropBlock DoublePlantBlock concrete getStateForPlacement:3 canBeReplaced:3 canSurvive:3 updateShape:16 setPlacedBy:2
+B PlayerHeadBlock SkullBlock concrete
+B SkullBlock AbstractSkullBlock concrete getStateForPlacement:3
+B PlayerWallHeadBlock WallSkullBlock concrete
+B PointedDripstoneBlock SpeleothemBlock concrete
+B SpeleothemBlock Block abstract getStateForPlacement:16 canSurvive:3 updateShape:37
+B PotatoBlock CropBlock concrete
+B PotentSulfurBlock BaseEntityBlock concrete getStateForPlacement:3 updateShape:12
+B PowderSnowBlock Block concrete
+B PoweredBlock Block concrete ownSignal:3
+B PoweredRailBlock BaseRailBlock concrete
+B PressurePlateBlock BasePressurePlateBlock concrete
+B BasePressurePlateBlock Block abstract canSurvive:4 updateShape:14 getDirectSignal:3 ownSignal:3
+B PumpkinBlock Block concrete useItemOn:40
+B RailBlock BaseRailBlock concrete
+B RedStoneOreBlock Block concrete useItemOn:19
+B RedStoneWireBlock Block concrete getStateForPlacement:3 canSurvive:5 updateShape:25 useWithoutItem:20 getSignal:15 getDirectSignal:3 ownSignal:3
+B RedstoneLampBlock Block concrete getStateForPlacement:3
+B RedstoneTorchBlock BaseTorchBlock concrete getSignal:3 getDirectSignal:3 ownSignal:3
+B BaseTorchBlock Block abstract canSurvive:3 updateShape:14
+B RedstoneWallTorchBlock RedstoneTorchBlock concrete getStateForPlacement:4 canSurvive:3 updateShape:12 getSignal:3
+B RepeaterBlock DiodeBlock concrete getStateForPlacement:4 updateShape:18 useWithoutItem:10
+B RespawnAnchorBlock Block concrete useWithoutItem:32 useItemOn:19
+B RootedDirtBlock Block concrete
+B SandBlock ColoredFallingBlock concrete
+B ScaffoldingBlock Block concrete getStateForPlacement:9 canBeReplaced:3 canSurvive:3 updateShape:20
+B SculkBlock DropExperienceBlock concrete
+B SculkCatalystBlock BaseEntityBlock concrete
+B SculkShriekerBlock BaseEntityBlock concrete getStateForPlacement:3 updateShape:16
+B SculkVeinBlock MultifaceSpreadeableBlock concrete
+B SeaPickleBlock VegetationBlock concrete getStateForPlacement:10 canBeReplaced:5 canSurvive:4 updateShape:20
+B SeagrassBlock VegetationBlock concrete getStateForPlacement:4 updateShape:17
+B ShelfBlock BaseEntityBlock concrete getStateForPlacement:7 updateShape:16 useItemOn:49
+B ShortDryGrassBlock DryVegetationBlock concrete
+B ShulkerBoxBlock BaseEntityBlock concrete getStateForPlacement:3 useWithoutItem:13
+B SlabBlock Block concrete getStateForPlacement:14 canBeReplaced:15 updateShape:16
+B SlimeBlock HalfTransparentBlock concrete
+B SmallDripleafBlock DoublePlantBlock concrete getStateForPlacement:6 canSurvive:9 updateShape:16 setPlacedBy:9
+B SmithingTableBlock CraftingTableBlock concrete useWithoutItem:10
+B SmokerBlock AbstractFurnaceBlock concrete
+B SnifferEggBlock Block concrete
+B SnowLayerBlock Block concrete getStateForPlacement:9 canBeReplaced:8 canSurvive:10 updateShape:14
+B SoulFireBlock BaseFireBlock concrete canSurvive:3 updateShape:12
+B SoulSandBlock Block concrete
+B SpawnerBlock BaseEntityBlock concrete
+B SpongeBlock Block concrete
+B SporeBlossomBlock Block concrete canSurvive:3 updateShape:14
+B StainedGlassBlock TransparentBlock concrete
+B TransparentBlock HalfTransparentBlock concrete
+B StainedGlassPaneBlock IronBarsBlock concrete
+B StairBlock Block concrete getStateForPlacement:12 updateShape:18
+B StandingSignBlock SignBlock concrete getStateForPlacement:6 canSurvive:3 updateShape:14
+B StemBlock VegetationBlock concrete
+B StonecutterBlock Block concrete getStateForPlacement:3 useWithoutItem:10
+B StructureBlock BaseEntityBlock concrete setPlacedBy:7 useWithoutItem:9
+B StructureVoidBlock Block concrete
+B SugarCaneBlock Block concrete canSurvive:20 updateShape:16
+B SulfurSpikeBlock SpeleothemBlock concrete
+B SweetBerryBushBlock VegetationBlock concrete useWithoutItem:27 useItemOn:13
+B TallDryGrassBlock DryVegetationBlock concrete
+B TallFlowerBlock DoublePlantBlock concrete
+B TallGrassBlock VegetationBlock concrete
+B TallSeagrassBlock DoublePlantBlock concrete getStateForPlacement:11 canSurvive:9
+B TargetBlock Block concrete ownSignal:3
+B TestBlock BaseEntityBlock concrete getStateForPlacement:12 useWithoutItem:17 ownSignal:9
+B TestInstanceBlock BaseEntityBlock concrete useWithoutItem:17
+B TintedGlassBlock TransparentBlock concrete
+B TntBlock Block concrete useItemOn:30
+B TorchBlock BaseTorchBlock concrete
+B TorchflowerCropBlock CropBlock concrete
+B TrapDoorBlock HorizontalDirectionalBlock concrete getStateForPlacement:17 updateShape:16 useWithoutItem:10
+B TrappedChestBlock ChestBlock concrete getDirectSignal:3 ownSignal:3
+B TrialSpawnerBlock BaseEntityBlock concrete
+B TripWireBlock Block concrete getStateForPlacement:9 updateShape:14
+B TripWireHookBlock Block concrete getStateForPlacement:18 canSurvive:6 updateShape:14 setPlacedBy:3 getDirectSignal:7 ownSignal:3
+B TurtleEggBlock Block concrete getStateForPlacement:4 canBeReplaced:5
+B TwistingVinesBlock GrowingPlantHeadBlock concrete
+B TwistingVinesPlantBlock GrowingPlantBodyBlock concrete
+B UntintedParticleLeavesBlock LeavesBlock concrete
+B VaultBlock BaseEntityBlock concrete getStateForPlacement:3 useItemOn:23
+B VineBlock Block concrete getStateForPlacement:17 canBeReplaced:4 canSurvive:3 updateShape:17
+B WallBannerBlock AbstractBannerBlock concrete getStateForPlacement:18 canSurvive:3 updateShape:14
+B WallBlock Block concrete getStateForPlacement:21 updateShape:22
+B WallHangingSignBlock SignBlock concrete getStateForPlacement:18 updateShape:14 useItemOn:14
+B WallSignBlock SignBlock concrete getStateForPlacement:19 canSurvive:3 updateShape:14
+B WallTorchBlock TorchBlock concrete getStateForPlacement:18 canSurvive:3 updateShape:12
+B WaterloggedTransparentBlock TransparentBlock concrete getStateForPlacement:4 updateShape:16
+B WeatheringCopperBarsBlock IronBarsBlock concrete
+B WeatheringCopperBulbBlock CopperBulbBlock concrete
+B WeatheringCopperChainBlock ChainBlock concrete
+B WeatheringCopperChestBlock CopperChestBlock concrete
+B WeatheringCopperDoorBlock DoorBlock concrete
+B WeatheringCopperFullBlock Block concrete
+B WeatheringCopperGolemStatueBlock CopperGolemStatueBlock concrete useItemOn:32
+B WeatheringCopperGrateBlock WaterloggedTransparentBlock concrete
+B WeatheringCopperSlabBlock SlabBlock concrete
+B WeatheringCopperStairBlock StairBlock concrete
+B WeatheringCopperTrapDoorBlock TrapDoorBlock concrete
+B WeatheringLanternBlock LanternBlock concrete
+B WeatheringLightningRodBlock LightningRodBlock concrete
+B WebBlock Block concrete
+B WeepingVinesBlock GrowingPlantHeadBlock concrete
+B WeepingVinesPlantBlock GrowingPlantBodyBlock concrete
+B WeightedPressurePlateBlock BasePressurePlateBlock concrete
+B WetSpongeBlock Block concrete
+B WitherRoseBlock FlowerBlock concrete
+B WitherSkullBlock SkullBlock concrete setPlacedBy:3
+B WitherWallSkullBlock WallSkullBlock concrete setPlacedBy:3
+B WoolCarpetBlock CarpetBlock concrete
+I AirItem Item concrete
+I ArmorStandItem Item concrete useOn:33
+I ArrowItem Item concrete
+I AxeItem Item concrete useOn:26
+I BannerItem StandingAndWallBlockItem concrete
+I StandingAndWallBlockItem BlockItem concrete getPlacementState:18 canPlace:3
+I BlockItem Item concrete useOn:6 updatePlacementContext:3 getPlacementState:4 canPlace:5 placeBlock:3 mustSurvive:3
+I BedItem BlockItem concrete placeBlock:3
+I BoatItem Item concrete use:44
+I BoneMealItem Item concrete useOn:28
+I BottleItem Item concrete use:38
+I BowItem ProjectileWeaponItem concrete use:10 getUseDuration:3 releaseUsing:34
+I ProjectileWeaponItem Item abstract
+I BrushItem Item concrete useOn:8 getUseDuration:3
+I BucketItem Item concrete use:51
+I BundleItem Item concrete use:4 getUseDuration:3
+I CompassItem Item concrete useOn:25
+I CrossbowItem ProjectileWeaponItem concrete use:15 getUseDuration:3 releaseUsing:4
+I DebugStickItem Item concrete useOn:12
+I DiscFragmentItem Item concrete
+I DoubleHighBlockItem BlockItem concrete placeBlock:7
+I DyeItem Item concrete
+I EggItem Item concrete use:20
+I EmptyMapItem Item concrete use:20
+I EndCrystalItem Item concrete useOn:35
+I EnderEyeItem Item concrete use:31 useOn:35 getUseDuration:3
+I EnderpearlItem Item concrete use:20
+I ExperienceBottleItem Item concrete use:20
+I FireChargeItem Item concrete useOn:27
+I FireworkRocketItem Item concrete use:18 useOn:28
+I FishingRodItem Item concrete use:42
+I FlintAndSteelItem Item concrete useOn:33
+I FoodOnAStickItem Item concrete use:16
+I GameMasterBlockItem BlockItem concrete getPlacementState:4
+I GlowInkSacItem Item concrete
+I HangingEntityItem Item concrete useOn:43
+I HangingSignItem SignItem concrete canPlace:5
+I SignItem StandingAndWallBlockItem concrete
+I HoeItem Item concrete useOn:25
+I HoneycombItem Item concrete useOn:24
+I InkSacItem Item concrete
+I InstrumentItem Item concrete use:14 getUseDuration:4
+I ItemFrameItem HangingEntityItem concrete
+I KnowledgeBookItem Item concrete use:28
+I LeadItem Item concrete useOn:13
+I LingeringPotionItem ThrowablePotionItem concrete use:13
+I ThrowablePotionItem PotionItem abstract use:10
+I PotionItem Item concrete useOn:36
+I MaceItem Item concrete
+I MapItem Item concrete useOn:15
+I MinecartItem Item concrete useOn:41
+I MobBucketItem BucketItem concrete
+I NameTagItem Item concrete
+I PlaceOnWaterBlockItem BlockItem concrete use:5 useOn:3
+I PlayerHeadItem StandingAndWallBlockItem concrete
+I ScaffoldingBlockItem BlockItem concrete updatePlacementContext:45 mustSurvive:3
+I ShearsItem Item concrete useOn:24
+I ShieldItem Item concrete
+I ShovelItem Item concrete useOn:37
+I SmithingTemplateItem Item concrete
+I SnowballItem Item concrete use:20
+I SolidBucketItem BlockItem concrete useOn:9
+I SpawnEggItem Item concrete use:32 useOn:38
+I SpectralArrowItem ArrowItem concrete
+I SplashPotionItem ThrowablePotionItem concrete use:13
+I SpyglassItem Item concrete use:5 getUseDuration:3 releaseUsing:4 finishUsingItem:4
+I TippedArrowItem ArrowItem concrete
+I TridentItem Item concrete use:13 getUseDuration:3 releaseUsing:59
+I WindChargeItem Item concrete use:28
+I WritableBookItem Item concrete use:6
+I WrittenBookItem Item concrete use:6

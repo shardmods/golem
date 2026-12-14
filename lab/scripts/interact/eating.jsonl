@@ -1,0 +1,133 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "effect give golem minecraft:hunger 20 255 true", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:cooked_beef 8", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:golden_apple 2", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:potion[potion_contents={potion:\"minecraft:healing\"}]", "after": 2}
+{"server": "item replace entity golem hotbar.3 with minecraft:milk_bucket", "after": 2}
+{"server": "item replace entity golem hotbar.4 with minecraft:honey_bottle 2", "after": 2}
+{"server": "item replace entity golem hotbar.5 with minecraft:suspicious_stew", "after": 2}
+{"server": "item replace entity golem hotbar.6 with minecraft:dried_kelp 8", "after": 2}
+{"server": "item replace entity golem hotbar.7 with minecraft:chorus_fruit 2", "after": 2}
+{"server": "item replace entity golem hotbar.8 with minecraft:ominous_bottle", "after": 2}
+{"wait": 140}
+{"note": "consume slot 1"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "consume slot 2"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "consume slot 3"}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "consume slot 4"}
+{"tap": "key.hotbar.4", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "consume slot 5"}
+{"tap": "key.hotbar.5", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 50}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "consume slot 6"}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "consume slot 7"}
+{"tap": "key.hotbar.7", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 25}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "consume slot 9"}
+{"tap": "key.hotbar.9", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "chorus fruit (teleports)"}
+{"server": "effect give golem minecraft:hunger 10 255 true", "after": 100}
+{"tap": "key.hotbar.8", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 20}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 20}
+{"note": "interrupted: release early, switch slot mid-eat, sneak mid-eat, walk while eating"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 12}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"key": "key.use", "down": true}
+{"wait": 15}
+{"tap": "key.hotbar.7", "ticks": 1}
+{"wait": 10}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"tap": "key.sneak", "ticks": 5}
+{"wait": 10}
+{"key": "key.forward", "down": true}
+{"wait": 20}
+{"key": "key.forward", "down": false}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "full hunger: cannot eat beef, can eat golden apple and drink"}
+{"server": "effect give golem minecraft:saturation 5 255 true", "after": 40}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 20}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"server": "item replace entity golem hotbar.2 with minecraft:potion", "after": 2}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "hold use across the end of eating (eats again)"}
+{"server": "effect give golem minecraft:hunger 10 255 true", "after": 100}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 75}
+{"key": "key.use", "down": false}
+{"wait": 10}

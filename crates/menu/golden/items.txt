@@ -1,0 +1,166 @@
+// Pool of base stacks for the menu fuzzer (/give syntax, optional " xN"). Lines a version rejects are skipped.
+stone x64
+stone x1
+stone x33
+stone x80
+cobblestone x64
+cobblestone x7
+oak_planks x64
+oak_planks x12
+oak_log x20
+stick x64
+stick x5
+dirt x64
+sand x40
+ender_pearl x16
+ender_pearl x3
+snowball x16
+egg x9
+oak_sign x16
+diamond x64
+diamond x2
+emerald x10
+iron_ingot x30
+gold_ingot x64
+netherite_ingot x4
+copper_ingot x8
+coal x64
+coal x3
+charcoal x10
+blaze_powder x12
+blaze_rod x6
+lava_bucket
+water_bucket
+milk_bucket
+bucket x16
+bucket x1
+honey_bottle x16
+dragon_breath x5
+glass_bottle x20
+potion[potion_contents={potion:"minecraft:water"}]
+potion[potion_contents={potion:"minecraft:awkward"}]
+potion[potion_contents={potion:"minecraft:healing"}]
+splash_potion[potion_contents={potion:"minecraft:swiftness"}]
+lingering_potion[potion_contents={potion:"minecraft:poison"}]
+nether_wart x30
+redstone x40
+glowstone_dust x9
+gunpowder x9
+fermented_spider_eye x4
+iron_ore x20
+raw_iron x15
+beef x10
+cooked_beef x10
+potato x33
+lapis_lazuli x40
+lapis_lazuli x2
+book x10
+book x1
+enchanted_book[stored_enchantments={"minecraft:sharpness":3}]
+enchanted_book[stored_enchantments={"minecraft:sharpness":3,"minecraft:unbreaking":2}]
+enchanted_book[stored_enchantments={"minecraft:smite":2}]
+enchanted_book[stored_enchantments={"minecraft:binding_curse":1}]
+enchanted_book[stored_enchantments={"minecraft:mending":1,"minecraft:vanishing_curse":1}]
+enchanted_book[stored_enchantments={"minecraft:protection":4},repair_cost=3]
+diamond_sword
+diamond_sword[damage=100]
+diamond_sword[damage=1500]
+diamond_sword[enchantments={"minecraft:sharpness":2}]
+diamond_sword[enchantments={"minecraft:sharpness":5,"minecraft:looting":3},repair_cost=7]
+diamond_sword[enchantments={"minecraft:smite":4,"minecraft:vanishing_curse":1},damage=40]
+diamond_sword[custom_name="Blade"]
+diamond_sword x3
+diamond_sword[max_stack_size=16] x5
+iron_pickaxe[damage=10]
+iron_pickaxe[damage=200,enchantments={"minecraft:efficiency":2}]
+iron_pickaxe[unbreakable={}]
+bow[enchantments={"minecraft:infinity":1}]
+bow[damage=300]
+netherite_sword
+diamond_helmet
+diamond_helmet[enchantments={"minecraft:binding_curse":1}]
+diamond_helmet[damage=50,enchantments={"minecraft:protection":3}]
+diamond_chestplate
+iron_chestplate[damage=30]
+iron_chestplate[enchantments={"minecraft:binding_curse":1,"minecraft:protection":2}]
+diamond_leggings
+golden_leggings[damage=5]
+diamond_boots
+leather_boots[dyed_color=255]
+elytra
+elytra[damage=400]
+carved_pumpkin x5
+turtle_helmet
+shield
+shield[damage=20]
+totem_of_undying
+player_head x3
+saddle
+diamond_horse_armor
+iron_horse_armor
+white_carpet x10
+stick[equippable={slot:"head"}] x8
+stick[equippable={slot:"offhand"}] x4
+stick[equippable={slot:"chest",allowed_entities:"minecraft:horse"}]
+bundle
+bundle[bundle_contents=[{id:"minecraft:stick",count:3},"minecraft:stone"]]
+bundle[bundle_contents=[{id:"minecraft:stone",count:64}]]
+bundle[bundle_contents=[{id:"minecraft:ender_pearl",count:5},{id:"minecraft:diamond_sword"},{id:"minecraft:cobblestone",count:10}]]
+bundle[bundle_contents=[{id:"minecraft:bundle",components:{"minecraft:bundle_contents":[{id:"minecraft:stick",count:8}]}},{id:"minecraft:dirt",count:16}]]
+red_bundle[bundle_contents=[{id:"minecraft:diamond",count:20},{id:"minecraft:emerald",count:12},{id:"minecraft:stone",count:2}]]
+blue_bundle
+shulker_box
+shulker_box[container=[{slot:0,item:{id:"minecraft:stone",count:5}}]]
+red_shulker_box
+bee_nest
+bee_nest[bees=[{entity_data:{id:"minecraft:bee"},ticks_in_hive:0,min_ticks_in_hive:0}]]
+white_banner x16
+white_banner x1
+red_banner x3
+white_banner[banner_patterns=[{pattern:"minecraft:stripe_top",color:"red"}]]
+white_banner[banner_patterns=[{pattern:"minecraft:stripe_top",color:"red"},{pattern:"minecraft:cross",color:"blue"},{pattern:"minecraft:border",color:"green"},{pattern:"minecraft:creeper",color:"black"},{pattern:"minecraft:skull",color:"white"},{pattern:"minecraft:flower",color:"pink"}]]
+red_dye x20
+blue_dye x1
+white_dye x64
+creeper_banner_pattern
+skull_banner_pattern
+flower_banner_pattern
+globe_banner_pattern
+map x20
+filled_map[map_id=3]
+filled_map[map_id=3] x4
+filled_map[map_id=7,map_decorations={}]
+paper x30
+glass_pane x15
+netherite_upgrade_smithing_template x3
+coast_armor_trim_smithing_template x2
+sentry_armor_trim_smithing_template
+redstone_block x9
+amethyst_shard x7
+quartz x14
+stone[max_stack_size=99] x99
+stone[max_stack_size=99] x50
+stone[custom_name="Rock"] x10
+stone[rarity=epic] x20
+stick[max_damage=10,damage=3,max_stack_size=1]
+stick[max_damage=10,damage=0,max_stack_size=8] x4
+stick[max_damage=10,damage=2,max_stack_size=8] x4
+stick[enchantments={"minecraft:unbreaking":1}] x10
+stick[repairable={items:["minecraft:iron_ingot","minecraft:gold_ingot"]},max_damage=50,damage=30,max_stack_size=1]
+stick[creative_slot_lock={}] x2
+stick[use_remainder={id:"minecraft:glass_bottle",count:3}] x6
+pig_spawn_egg x10
+tnt x20
+torch x64
+crafting_table x4
+furnace x2
+chest x8
+writable_book
+written_book[written_book_content={title:"T",author:"A",pages:["p"]}] x2
+trident[damage=10,enchantments={"minecraft:riptide":2}]
+fishing_rod[enchantments={"minecraft:lure":2}]
+mace
+wolf_armor
+nautilus_shell x9
+copper_nautilus_armor
+iron_nautilus_armor

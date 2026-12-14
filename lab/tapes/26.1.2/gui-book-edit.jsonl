@@ -1,0 +1,61 @@
+{"meta": {"world": "flat"}}
+// The book editor's MultilineTextField: wrapped lines (114 px), the 14-line limit (typing past it
+// is rejected), up/down/home/end over wrapped lines, line breaks, a drag selection and a double
+// click (word) inside the page, page buttons, Done.
+{"wait": 40}
+{"server": "give golem minecraft:writable_book 1", "after": 3}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 10}
+{"tap": "key.hotbar.1"}
+{"wait": 3}
+{"tap": "key.use"}
+{"until": "screen", "timeout": 60}
+{"wait": 5}
+{"type": "The quick brown fox jumps over the lazy dog while the wide river runs past the old mill and the miller sings"}
+{"rawtap": 257}
+{"type": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW iiiiiiiiiiii llll"}
+{"rawtap": 265}
+{"rawtap": 265}
+{"type": "<up2>"}
+{"rawtap": 268}
+{"type": "[home]"}
+{"rawtap": 264}
+{"rawtap": 269}
+{"type": "[end]"}
+{"rawtap": 257}
+{"rawtap": 257}
+{"rawtap": 257}
+{"type": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."}
+{"type": " Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}
+{"wait": 3}
+{"rawtap": 259}
+{"rawtap": 259}
+{"type": "zz"}
+{"wait": 3}
+{"hover": [104, 40]}
+{"button": 0, "down": true}
+{"wait": 2}
+{"hover": [170, 58]}
+{"wait": 2}
+{"hover": [190, 76]}
+{"wait": 2}
+{"button": 0, "down": false}
+{"wait": 2}
+{"type": "dragged"}
+{"wait": 3}
+{"click": {"xy": [150, 100]}}
+{"wait": 2}
+{"click": {"xy": [150, 100]}}
+{"wait": 3}
+{"type": "W"}
+{"wait": 3}
+{"rawtap": 267}
+{"wait": 3}
+{"type": "second page"}
+{"rawtap": 266}
+{"wait": 3}
+{"rawtap": 269}
+{"type": "!"}
+{"wait": 3}
+{"click": {"widget": "Done"}}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}

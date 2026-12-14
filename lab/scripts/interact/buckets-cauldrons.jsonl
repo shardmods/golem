@@ -1,0 +1,146 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "setblock 0 -61 2 minecraft:water", "after": 2}
+{"server": "setblock 2 -61 2 minecraft:lava", "after": 2}
+{"server": "setblock -2 -60 2 minecraft:powder_snow", "after": 2}
+{"server": "setblock 0 -60 -2 minecraft:cauldron", "after": 2}
+{"server": "setblock 2 -60 -2 minecraft:water_cauldron[level=3]", "after": 2}
+{"server": "setblock -2 -60 -2 minecraft:lava_cauldron", "after": 2}
+{"server": "setblock 2 -60 0 minecraft:powder_snow_cauldron[level=3]", "after": 2}
+{"server": "setblock -2 -60 0 minecraft:oak_slab", "after": 2}
+{"server": "setblock -3 -60 1 minecraft:oak_fence", "after": 2}
+{"server": "setblock 3 -60 -1 minecraft:water_cauldron[level=1]", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:bucket 8", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:water_bucket", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:lava_bucket", "after": 2}
+{"server": "item replace entity golem hotbar.3 with minecraft:powder_snow_bucket", "after": 2}
+{"server": "item replace entity golem hotbar.4 with minecraft:cod_bucket", "after": 2}
+{"server": "item replace entity golem hotbar.5 with minecraft:glass_bottle 4", "after": 2}
+{"server": "item replace entity golem hotbar.6 with minecraft:potion[potion_contents={potion:\"minecraft:water\"}] 2", "after": 2}
+{"server": "item replace entity golem hotbar.7 with minecraft:axolotl_bucket", "after": 2}
+{"server": "item replace entity golem hotbar.8 with minecraft:milk_bucket", "after": 2}
+{"wait": 5}
+{"note": "empty bucket: water source, lava source, powder snow"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -60.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"lookat": [2.5, -60.2, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"lookat": [-1.5, -59.5, 2.0], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"note": "empty bucket: water / lava / powder snow cauldrons, and the level-1 water cauldron"}
+{"lookat": [2.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"lookat": [-1.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"lookat": [2.5, -59.2, 0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"lookat": [3.5, -59.2, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"note": "water bucket: into the empty cauldron, the slab (waterlog), the fence side, on grass"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"server": "item replace entity golem hotbar.1 with minecraft:water_bucket", "after": 2}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -59.5, 0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"server": "item replace entity golem hotbar.1 with minecraft:water_bucket", "after": 2}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [-2.5, -59.3, 1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"server": "item replace entity golem hotbar.1 with minecraft:water_bucket", "after": 2}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -60.0, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"server": "fill -4 -60 -4 4 -59 4 minecraft:air replace minecraft:water", "after": 2}
+{"server": "fill -4 -60 -4 4 -59 4 minecraft:air replace minecraft:lava", "after": 5}
+{"note": "lava bucket into the (now water) cauldron, on grass"}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"server": "item replace entity golem hotbar.2 with minecraft:lava_bucket", "after": 2}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -60.0, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"server": "fill -4 -60 -4 4 -59 4 minecraft:air replace minecraft:water", "after": 2}
+{"server": "fill -4 -60 -4 4 -59 4 minecraft:air replace minecraft:lava", "after": 5}
+{"note": "powder snow bucket on grass and into the emptied cauldron"}
+{"tap": "key.hotbar.4", "ticks": 1}
+{"wait": 3}
+{"lookat": [-0.5, -60.0, 1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"server": "item replace entity golem hotbar.3 with minecraft:powder_snow_bucket", "after": 2}
+{"tap": "key.hotbar.4", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"note": "cod bucket and axolotl bucket on grass"}
+{"tap": "key.hotbar.5", "ticks": 1}
+{"wait": 3}
+{"lookat": [3.5, -60.0, 1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"server": "fill -4 -60 -4 4 -59 4 minecraft:air replace minecraft:water", "after": 2}
+{"server": "fill -4 -60 -4 4 -59 4 minecraft:air replace minecraft:lava", "after": 5}
+{"tap": "key.hotbar.8", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -60.0, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"server": "fill -4 -60 -4 4 -59 4 minecraft:air replace minecraft:water", "after": 2}
+{"server": "fill -4 -60 -4 4 -59 4 minecraft:air replace minecraft:lava", "after": 5}
+{"note": "bottle and water potion on cauldrons"}
+{"server": "setblock 0 -60 -2 minecraft:water_cauldron[level=3]", "after": 3}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"lookat": [0.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"tap": "key.hotbar.7", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"server": "setblock 0 -60 -2 minecraft:cauldron", "after": 3}
+{"lookat": [0.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}
+{"note": "bucket in the air, milk bucket on a block"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"look": [0, -40], "ticks": 6}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"tap": "key.hotbar.9", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -60.0, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 8}

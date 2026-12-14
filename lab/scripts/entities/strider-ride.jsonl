@@ -1,0 +1,26 @@
+{"meta": {"world": "flat"}}
+// Strider on lava steered with a warped fungus on a stick (ItemBasedSteering, Strider.travel,
+// lava floating, its passenger attachment while walking).
+{"wait": 40}
+{"server": "effect give golem minecraft:fire_resistance 600 0 true", "after": 5}
+{"server": "fill -4 -61 3 4 -61 30 minecraft:lava", "after": 5}
+{"server": "tp golem 0.5 -60 1.5 0 0", "after": 5}
+{"server": "clear golem", "after": 5}
+{"server": "give golem minecraft:warped_fungus_on_a_stick", "after": 5}
+{"server": "summon minecraft:strider 0.5 -61 4.5 {NoAI:1b,Rotation:[0f,0f],equipment:{saddle:{id:\"minecraft:saddle\",count:1}}}", "after": 10}
+{"wait": 20}
+{"lookat": [0.5, -60.0, 4.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "riding", "timeout": 60}
+{"server": "data merge entity @e[type=minecraft:strider,limit=1] {NoAI:0b}", "after": 5}
+{"wait": 10}
+{"look": [0, 10], "ticks": 5}
+{"wait": 60}
+{"turn": [200, 0], "ticks": 20}
+{"wait": 20}
+{"tap": "key.use", "ticks": 1}
+{"wait": 60}
+{"tap": "key.sneak", "ticks": 2}
+{"until": "!riding", "timeout": 60}
+{"wait": 30}

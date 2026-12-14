@@ -1,0 +1,19 @@
+[package]
+name = "golem"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
+aes = "0.8"
+cfb8 = "0.8"
+rsa = "0.9"
+sha1 = "0.10"
+md-5 = "0.10"
+rand = "0.8"
+crc32c = "0.6"
+# Inflate only: decompressed bytes do not depend on the library, and libdeflate is ~2-3x faster
+# than stock zlib. Compression stays on stock zlib (flate2) to match the JDK byte for byte.
+libdeflater = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

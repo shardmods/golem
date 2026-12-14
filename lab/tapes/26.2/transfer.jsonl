@@ -1,0 +1,11 @@
+{"meta": {"world": "flat", "properties": "accepts-transfers=true", "timeout": 300}}
+// ClientboundTransferPacket to the same server: reconnect with ClientIntent.TRANSFER
+{"wait": 40}
+{"chat": "before transfer"}
+{"away": true}
+{"server": "transfer 127.0.0.1 25570 golem", "after": 1}
+{"until": "inWorld", "timeout": 600}
+{"away": false}
+{"wait": 40}
+{"chat": "after transfer"}
+{"wait": 40}

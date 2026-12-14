@@ -1,0 +1,30 @@
+{"meta": {"world": "course"}}
+{"wait": 40}
+{"server": "tp golem -8.5 -60 1.5 0 0", "after": 10}
+{"key": "key.forward", "down": true}
+{"until": "inWater", "timeout": 200}
+{"wait": 10}
+{"key": "key.sprint", "down": true}
+{"turn": [0, 260], "ticks": 8}
+{"wait": 25}
+{"turn": [0, -260], "ticks": 8}
+{"wait": 20}
+{"turn": [300, -150], "ticks": 10}
+{"wait": 20}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"key": "key.jump", "down": true}
+{"wait": 40}
+{"key": "key.jump", "down": false}
+{"key": "key.sneak", "down": true}
+{"wait": 25}
+{"key": "key.sneak", "down": false}
+{"key": "key.jump", "down": true}
+{"key": "key.forward", "down": true}
+{"look": [0, 0], "ticks": 10}
+{"wait": 60}
+{"until": "z>20.6", "timeout": 600}
+{"key": "key.jump", "down": false}
+{"wait": 10}
+{"key": "key.forward", "down": false}
+{"wait": 20}

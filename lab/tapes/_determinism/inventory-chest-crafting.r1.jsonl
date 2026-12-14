@@ -1,0 +1,80 @@
+{"meta": {"world": "course"}}
+{"wait": 40}
+{"server": "tp golem 2.5 -60 3.5 -90 0", "after": 10}
+{"lookat": [4.5, -59.5, 3.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 1}}
+{"click": {"slot": 54}}
+{"click": {"slot": 0, "shift": true}}
+{"click": {"slot": 2, "button": 1}}
+{"click": {"slot": 55}}
+{"click": {"slot": 13}}
+{"click": {"slot": 60}}
+{"click": {"slot": 14}}
+{"click": {"slot": 61}}
+{"click": {"slot": 9}}
+{"click": {"slot": 59}}
+{"click": {"slot": 3}}
+{"drag": [27, 28, 29, 30]}
+{"wait": 2}
+{"click": {"slot": 27}}
+{"click": {"slot": 27, "double": true}}
+{"click": {"slot": 31}}
+{"hover": 4}
+{"tap": "key.hotbar.9", "ticks": 1}
+{"wait": 3}
+{"hover": 12}
+{"tap": "key.drop", "ticks": 1}
+{"wait": 3}
+{"hover": 11}
+{"tap": "key.swapOffhand", "ticks": 1}
+{"wait": 3}
+{"click": {"slot": 10}}
+{"click": {"xy": [4, 4]}}
+{"wait": 3}
+{"click": {"slot": 26, "button": 1}}
+{"click": {"slot": 26, "button": 1}}
+{"wait": 3}
+{"tap": "key.inventory", "ticks": 1}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}
+{"server": "tp golem 2.5 -60 5.5 -90 0", "after": 10}
+{"lookat": [4.5, -59.5, 5.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 37}}
+{"click": {"slot": 1, "button": 1}}
+{"click": {"slot": 4, "button": 1}}
+{"click": {"slot": 37}}
+{"wait": 5}
+{"click": {"slot": 0}}
+{"click": {"slot": 40}}
+{"click": {"slot": 37}}
+{"click": {"slot": 1, "button": 1}}
+{"click": {"slot": 37}}
+{"wait": 5}
+{"click": {"slot": 0, "shift": true}}
+{"wait": 5}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}
+{"tap": "key.inventory", "ticks": 1}
+{"until": "screen:InventoryScreen", "timeout": 40}
+{"wait": 5}
+{"click": {"slot": 36}}
+{"click": {"slot": 1, "button": 1}}
+{"click": {"slot": 36}}
+{"wait": 3}
+{"click": {"slot": 0}}
+{"click": {"slot": 20}}
+{"wait": 3}
+{"click": {"slot": 41, "shift": true}}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 20}

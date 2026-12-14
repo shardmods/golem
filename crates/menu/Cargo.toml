@@ -1,0 +1,11 @@
+[package]
+name = "golem-menu"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+golem = { path = "../../golem" }
+golem-item = { path = "../item" }
+
+[dev-dependencies]
+flate2 = "1"

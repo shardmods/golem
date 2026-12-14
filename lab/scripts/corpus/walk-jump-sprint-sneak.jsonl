@@ -1,0 +1,76 @@
+{"meta": {"world": "flat"}}
+{"wait": 40}
+{"key": "key.forward", "down": true}
+{"wait": 40}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 20}
+{"key": "key.sprint", "down": true}
+{"wait": 40}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 12}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 12}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 20}
+{"key": "key.sprint", "down": false}
+{"wait": 10}
+{"turn": [600, 0], "ticks": 20}
+{"wait": 5}
+{"key": "key.forward", "down": false}
+{"wait": 10}
+{"key": "key.sneak", "down": true}
+{"wait": 5}
+{"key": "key.forward", "down": true}
+{"wait": 30}
+{"key": "key.forward", "down": false}
+{"wait": 5}
+{"key": "key.sneak", "down": false}
+{"wait": 10}
+{"key": "key.left", "down": true}
+{"wait": 15}
+{"key": "key.left", "down": false}
+{"key": "key.right", "down": true}
+{"wait": 15}
+{"key": "key.right", "down": false}
+{"key": "key.back", "down": true}
+{"wait": 15}
+{"key": "key.back", "down": false}
+{"key": "key.forward", "down": true}
+{"key": "key.left", "down": true}
+{"wait": 20}
+{"key": "key.left", "down": false}
+{"key": "key.right", "down": true}
+{"wait": 20}
+{"key": "key.right", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 5}
+{"tap": "key.forward", "ticks": 2}
+{"wait": 3}
+{"key": "key.forward", "down": true}
+{"wait": 30}
+{"key": "key.forward", "down": false}
+{"wait": 10}
+{"key": "key.forward", "down": true}
+{"key": "key.jump", "down": true}
+{"wait": 40}
+{"key": "key.jump", "down": false}
+{"key": "key.sprint", "down": true}
+{"key": "key.jump", "down": true}
+{"turn": [-900, 0], "ticks": 30}
+{"key": "key.jump", "down": false}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 10}
+{"turn": [-300, 200], "ticks": 10}
+{"turn": [0, -500], "ticks": 10}
+{"turn": [137, 61], "ticks": 1}
+{"wait": 5}
+{"key": "key.back", "down": true}
+{"key": "key.sneak", "down": true}
+{"wait": 10}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 15}
+{"key": "key.sneak", "down": false}
+{"wait": 5}
+{"key": "key.back", "down": false}
+{"wait": 20}

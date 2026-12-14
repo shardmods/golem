@@ -1,0 +1,8 @@
+[package]
+name = "golem-proto"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+golem = { path = "../../golem" }
+golem-item = { path = "../item" }

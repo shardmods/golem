@@ -1,0 +1,62 @@
+{"meta": {"world": "course"}}
+{"wait": 40}
+{"server": "effect give golem minecraft:speed 8 2 true", "after": 5}
+{"key": "key.forward", "down": true}
+{"key": "key.sprint", "down": true}
+{"wait": 40}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 30}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"server": "effect clear golem", "after": 5}
+{"server": "effect give golem minecraft:jump_boost 6 3 true", "after": 5}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 50}
+{"server": "effect give golem minecraft:slow_falling 6 0 true", "after": 5}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 60}
+{"server": "effect clear golem", "after": 5}
+{"server": "effect give golem minecraft:levitation 3 1 true", "after": 5}
+{"wait": 80}
+{"until": "onGround", "timeout": 400}
+{"server": "effect give golem minecraft:slowness 5 3 true", "after": 5}
+{"key": "key.forward", "down": true}
+{"wait": 30}
+{"key": "key.forward", "down": false}
+{"server": "effect clear golem", "after": 5}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 10}
+{"server": "gamemode spectator golem", "after": 5}
+{"wait": 10}
+{"key": "key.forward", "down": true}
+{"key": "key.sneak", "down": true}
+{"wait": 20}
+{"key": "key.sneak", "down": false}
+{"scroll": 1}
+{"scroll": 1}
+{"wait": 20}
+{"key": "key.jump", "down": true}
+{"wait": 30}
+{"key": "key.jump", "down": false}
+{"key": "key.forward", "down": false}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 5}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 10}
+{"server": "gamemode adventure golem", "after": 5}
+{"until": "onGround", "timeout": 400}
+{"wait": 10}
+{"lookat_rel": [0, -1.62, 2.0], "ticks": 5}
+{"key": "key.attack", "down": true}
+{"wait": 20}
+{"key": "key.attack", "down": false}
+{"server": "gamemode survival golem", "after": 5}
+{"wait": 20}
+{"server": "effect give golem minecraft:fire_resistance 30 0 true", "after": 5}
+{"server": "tp golem 6.5 -60 12.5 0 0", "after": 10}
+{"key": "key.forward", "down": true}
+{"wait": 15}
+{"key": "key.jump", "down": true}
+{"wait": 60}
+{"key": "key.jump", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 40}

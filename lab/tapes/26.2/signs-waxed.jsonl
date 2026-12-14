@@ -1,0 +1,113 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "setblock 0 -60 2 minecraft:oak_sign[rotation=8]{front_text:{messages:[{text:\"run\",click_event:{action:\"run_command\",command:\"/say clicked\"}},\"\",\"\",\"\"]},is_waxed:1b}", "after": 2}
+{"server": "setblock 2 -60 2 minecraft:oak_sign[rotation=8]{front_text:{messages:[\"plain\",\"\",\"\",\"\"]},is_waxed:1b}", "after": 2}
+{"server": "setblock -2 -60 2 minecraft:oak_sign[rotation=8]{front_text:{messages:[\"edit\",\"\",\"\",\"\"]}}", "after": 2}
+{"server": "setblock 1 -57 3 minecraft:stone", "after": 2}
+{"server": "setblock 1 -58 3 minecraft:oak_hanging_sign[rotation=8]{front_text:{messages:[{text:\"run\",click_event:{action:\"run_command\",command:\"/say clicked\"}},\"\",\"\",\"\"]},is_waxed:1b}", "after": 2}
+{"server": "setblock -1 -57 3 minecraft:stone", "after": 2}
+{"server": "setblock -1 -58 3 minecraft:oak_hanging_sign[rotation=8]", "after": 2}
+{"server": "setblock 4 -60 2 minecraft:stone", "after": 2}
+{"server": "setblock 4 -60 1 minecraft:oak_wall_sign[facing=north]{back_text:{messages:[{text:\"run\",click_event:{action:\"run_command\",command:\"/say clicked\"}},\"\",\"\",\"\"]},front_text:{messages:[\"front\",\"\",\"\",\"\"]},is_waxed:1b}", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:red_dye 4", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:honeycomb 4", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:glow_ink_sac 2", "after": 2}
+{"server": "item replace entity golem hotbar.3 with minecraft:oak_hanging_sign 4", "after": 2}
+{"server": "item replace entity golem hotbar.4 with minecraft:stick", "after": 2}
+{"wait": 5}
+{"note": "waxed sign with a run_command: empty hand, dye, honeycomb"}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "waxed sign without commands: empty hand, dye"}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "unwaxed sign: dye, glow ink, honeycomb (waxes it), then empty hand"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "hanging signs: chain below the waxed one with commands and below the plain one"}
+{"tap": "key.hotbar.4", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -58.99, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 12}
+{"lookat": [-0.5, -58.99, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 12}
+{"note": "hanging sign with commands: stick in hand"}
+{"tap": "key.hotbar.5", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -58.5, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "wall sign: front side (no commands), then walk behind the sign is impossible (wall); back text faces the wall"}
+{"server": "tp golem 4.5 -60 -1.5 0 0", "after": 20}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [4.5, -59.5, 1.1], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [4.5, -59.5, 1.1], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "standing sign seen from behind (back side)"}
+{"server": "tp golem 0.5 -60 4.5 180 0", "after": 20}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "unwaxed sign: empty hand opens the editor (server), close it"}
+{"server": "tp golem -1.5 -60 0.5 0 0", "after": 20}
+{"server": "setblock -2 -60 2 minecraft:oak_sign[rotation=8]", "after": 5}
+{"lookat": [-1.5, -59.5, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 5}
+{"until": "screen", "timeout": 60}
+{"wait": 10}
+{"raw": 256, "down": true}
+{"wait": 1}
+{"raw": 256, "down": false}
+{"wait": 10}

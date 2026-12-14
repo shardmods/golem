@@ -1,0 +1,30 @@
+# build output
+target/
+target-*/
+logs/
+**/build/
+**/out/
+__pycache__/
+*.class
+*.jar
+
+# Mojang material: decompiled sources, downloaded jars, generated reports. Never commit.
+ref/
+
+# recorded sessions (large; regenerate with lab/record)
+*.tape
+
+# credentials and local state
+.env
+.env.*
+*.token
+*token*.json
+!crates/auth/tests/fixtures/*.json
+accounts.json
+*.pem
+*.key
+
+# tools/loop: its ledger, cycles and open queue; copies of loop scripts next to their tapes
+tools/loop/state/
+lab/tapes/*/loop-*.jsonl
+lab/tapes/_loop/

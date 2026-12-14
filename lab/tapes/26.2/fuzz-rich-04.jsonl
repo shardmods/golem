@@ -1,0 +1,78 @@
+{"meta": {"world": "course", "timeout": 480}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "setblock -2 -60 2 minecraft:oak_door", "after": 1}
+{"server": "setblock -3 -60 2 minecraft:oak_trapdoor", "after": 1}
+{"server": "setblock -4 -60 2 minecraft:lever", "after": 1}
+{"server": "setblock -2 -60 3 minecraft:stone_button[face=floor]", "after": 1}
+{"server": "setblock -3 -60 3 minecraft:note_block", "after": 1}
+{"server": "setblock -4 -60 3 minecraft:water_cauldron[level=3]", "after": 1}
+{"server": "setblock -2 -60 4 minecraft:campfire[lit=false]", "after": 1}
+{"server": "setblock -3 -60 4 minecraft:flower_pot", "after": 1}
+{"server": "setblock -4 -60 4 minecraft:composter", "after": 1}
+{"server": "setblock -2 -60 5 minecraft:repeater", "after": 1}
+{"server": "setblock -3 -60 5 minecraft:comparator", "after": 1}
+{"server": "setblock -4 -60 5 minecraft:redstone_wire", "after": 1}
+{"server": "setblock -2 -61 6 minecraft:farmland", "after": 1}
+{"server": "setblock -3 -61 6 minecraft:farmland", "after": 1}
+{"server": "setblock -2 -60 6 minecraft:wheat[age=3]", "after": 1}
+{"server": "setblock -4 -60 6 minecraft:sweet_berry_bush[age=3]", "after": 1}
+{"server": "setblock -2 -60 7 minecraft:chiseled_bookshelf[facing=east]", "after": 1}
+{"server": "setblock -3 -60 7 minecraft:decorated_pot", "after": 1}
+{"server": "setblock -4 -60 7 minecraft:jukebox", "after": 1}
+{"server": "setblock -2 -60 8 minecraft:lectern[facing=east]", "after": 1}
+{"server": "setblock -3 -60 8 minecraft:bell[attachment=floor]", "after": 1}
+{"server": "setblock -4 -60 8 minecraft:cake", "after": 1}
+{"server": "setblock -2 -60 9 minecraft:oak_sign[rotation=4]", "after": 1}
+{"server": "setblock -3 -60 9 minecraft:candle_cake", "after": 1}
+{"server": "setblock -4 -60 9 minecraft:beehive[honey_level=5]", "after": 1}
+{"server": "setblock -2 -60 10 minecraft:pumpkin", "after": 1}
+{"server": "setblock -3 -60 10 minecraft:oak_log", "after": 1}
+{"server": "setblock -4 -60 10 minecraft:copper_block", "after": 1}
+{"server": "setblock -2 -60 11 minecraft:tnt", "after": 1}
+{"server": "setblock -3 -60 11 minecraft:respawn_anchor", "after": 1}
+{"server": "setblock -4 -60 11 minecraft:dragon_egg", "after": 1}
+{"server": "setblock -2 -60 12 minecraft:end_portal_frame[facing=east]", "after": 1}
+{"server": "setblock -3 -60 12 minecraft:shulker_box", "after": 1}
+{"server": "setblock -4 -60 12 minecraft:ender_chest[facing=east]", "after": 1}
+{"server": "gamerule tnt_explodes false", "after": 1}
+{"server": "summon minecraft:sheep 2.5 -60 1.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}", "after": 1}
+{"server": "summon minecraft:pig -1.5 -60 -1.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}", "after": 1}
+{"server": "summon minecraft:chicken 1.5 -60 -2.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}", "after": 1}
+{"server": "summon minecraft:cow -1.5 -60 13.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}", "after": 1}
+{"server": "summon minecraft:horse 2.5 -60 9.5 {NoAI:1b,Tame:1b,PersistenceRequired:1b,Silent:1b}", "after": 1}
+{"server": "summon minecraft:armor_stand -0.5 -60 18.5", "after": 1}
+{"server": "item replace entity golem hotbar.0 with minecraft:snowball 16", "after": 1}
+{"server": "item replace entity golem hotbar.1 with minecraft:oak_boat", "after": 1}
+{"server": "item replace entity golem hotbar.2 with minecraft:milk_bucket", "after": 1}
+{"server": "item replace entity golem hotbar.3 with minecraft:saddle", "after": 1}
+{"server": "item replace entity golem hotbar.4 with minecraft:iron_helmet", "after": 1}
+{"server": "item replace entity golem hotbar.5 with minecraft:bone_meal 16", "after": 1}
+{"server": "item replace entity golem hotbar.6 with minecraft:golden_apple 2", "after": 1}
+{"server": "item replace entity golem hotbar.7 with minecraft:trident", "after": 1}
+{"server": "item replace entity golem hotbar.8 with minecraft:iron_pickaxe", "after": 1}
+{"server": "item replace entity golem inventory.0 with minecraft:oak_slab 32", "after": 1}
+{"server": "item replace entity golem inventory.1 with minecraft:name_tag 2", "after": 1}
+{"server": "item replace entity golem inventory.2 with minecraft:flower_pot 4", "after": 1}
+{"server": "item replace entity golem inventory.3 with minecraft:fire_charge 4", "after": 1}
+{"server": "item replace entity golem inventory.4 with minecraft:ladder 16", "after": 1}
+{"server": "item replace entity golem inventory.5 with minecraft:red_dye 8", "after": 1}
+{"server": "item replace entity golem inventory.6 with minecraft:iron_shovel", "after": 1}
+{"server": "item replace entity golem inventory.7 with minecraft:water_bucket", "after": 1}
+{"server": "item replace entity golem inventory.8 with minecraft:shears", "after": 1}
+{"server": "item replace entity golem inventory.9 with minecraft:lead 4", "after": 1}
+{"server": "item replace entity golem inventory.10 with minecraft:oak_planks 64", "after": 1}
+{"server": "item replace entity golem inventory.11 with minecraft:flint_and_steel", "after": 1}
+{"server": "item replace entity golem inventory.12 with minecraft:carrot_on_a_stick", "after": 1}
+{"server": "item replace entity golem inventory.13 with minecraft:spyglass", "after": 1}
+{"server": "item replace entity golem inventory.14 with minecraft:crossbow", "after": 1}
+{"server": "item replace entity golem inventory.15 with minecraft:bucket 4", "after": 1}
+{"server": "item replace entity golem inventory.16 with minecraft:music_disc_cat", "after": 1}
+{"server": "item replace entity golem inventory.17 with minecraft:iron_chestplate", "after": 1}
+{"server": "item replace entity golem inventory.18 with minecraft:redstone 32", "after": 1}
+{"server": "item replace entity golem inventory.19 with minecraft:glass_bottle 4", "after": 1}
+{"server": "item replace entity golem inventory.20 with minecraft:writable_book", "after": 1}
+{"server": "item replace entity golem weapon.offhand with minecraft:shield", "after": 1}
+{"server": "tp golem -0.5 -60 4.5 -90 0", "after": 10}
+{"fuzz": {"seed": 1004, "ticks": 1200, "rich": {"targets": [[4.5, -59.5, 3.5], [4.5, -59.5, 5.5], [4.5, -59.5, 7.5], [4.5, -59.5, 9.5], [4.5, -59.5, 11.5], [-2.5, -59.5, 2.5], [-3.5, -59.5, 3.5], [-2.5, -59.5, 4.5], [-3.5, -59.6, 5.5], [-2.5, -59.5, 7.5], [-3.5, -59.5, 7.5], [-4.5, -59.5, 7.5], [-2.5, -59.5, 8.5], [-2.5, -59.5, 9.5], [-3.5, -59.5, 12.5], [-4.5, -59.5, 12.5], [0.5, -60.0, 3.5], [0.5, -59.5, 14.5]], "kit": ["minecraft:snowball 16", "minecraft:oak_boat", "minecraft:milk_bucket", "minecraft:saddle", "minecraft:iron_helmet", "minecraft:bone_meal 16", "minecraft:golden_apple 2", "minecraft:trident", "minecraft:iron_pickaxe", "minecraft:oak_slab 32", "minecraft:name_tag 2", "minecraft:flower_pot 4", "minecraft:fire_charge 4", "minecraft:ladder 16", "minecraft:red_dye 8", "minecraft:iron_shovel", "minecraft:water_bucket", "minecraft:shears", "minecraft:lead 4", "minecraft:oak_planks 64", "minecraft:flint_and_steel", "minecraft:carrot_on_a_stick", "minecraft:spyglass", "minecraft:crossbow", "minecraft:bucket 4", "minecraft:music_disc_cat", "minecraft:iron_chestplate", "minecraft:redstone 32", "minecraft:glass_bottle 4", "minecraft:writable_book"], "kitEvery": 300}}}
+{"wait": 20}

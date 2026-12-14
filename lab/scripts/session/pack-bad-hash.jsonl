@@ -1,0 +1,5 @@
+{"meta": {"world": "flat", "packs": true, "packPrompt": "yes", "properties": "resource-pack=http://127.0.0.1:8000/pack-a.zip,resource-pack-sha1=0000000000000000000000000000000000000000,require-resource-pack=false", "timeout": 150}}
+// server resource pack whose download fails the hash check (FAILED_DOWNLOAD)
+{"wait": 40}
+{"chat": "joined"}
+{"wait": 20}

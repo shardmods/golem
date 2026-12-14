@@ -1,0 +1,77 @@
+{"meta": {"world": "flat"}}
+// Item-name search trees: the creative search tab (names / tooltips, ns:path ids, #tags, the box's
+// editing keys, taking a found item) and the recipe book's search box in the survival inventory,
+// with the alternative-recipes overlay (right click; a click elsewhere closes it, one on a recipe
+// places it).
+{"wait": 40}
+{"server": "gamemode creative golem", "after": 5}
+{"tap": "key.inventory"}
+{"until": "screen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.chat"}
+{"wait": 5}
+{"type": "stone"}
+{"wait": 3}
+{"click": {"xy": [79, 78]}}
+{"wait": 3}
+{"click": {"xy": [79, 78]}}
+{"wait": 3}
+{"rawtap": 259}
+{"rawtap": 259}
+{"rawtap": 259}
+{"type": "ick"}
+{"wait": 3}
+{"rawtap": 268}
+{"type": "minecraft:"}
+{"wait": 3}
+{"rawtap": 269}
+{"rawtap": 259}
+{"rawtap": 259}
+{"rawtap": 259}
+{"rawtap": 259}
+{"rawtap": 259}
+{"wait": 3}
+{"type": "#logs"}
+{"wait": 3}
+{"click": {"xy": [97, 78], "shift": true}}
+{"wait": 3}
+{"type": "_that_burn"}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"server": "gamemode survival golem", "after": 5}
+{"server": "recipe give golem *", "after": 5}
+{"server": "give golem minecraft:oak_log 4", "after": 3}
+{"tap": "key.inventory"}
+{"until": "screen:InventoryScreen", "timeout": 40}
+{"wait": 5}
+{"click": {"xy": [186, 107]}}
+{"wait": 5}
+{"click": {"xy": [130, 56]}}
+{"wait": 3}
+{"type": "plank"}
+{"wait": 5}
+{"click": {"xy": [105, 85], "button": 1}}
+{"wait": 5}
+{"click": {"xy": [250, 200]}}
+{"wait": 5}
+{"click": {"xy": [105, 85], "button": 1}}
+{"wait": 5}
+{"click": {"xy": [138, 85]}}
+{"wait": 5}
+{"click": {"xy": [186, 107]}}
+{"wait": 5}
+{"click": {"xy": [140, 56]}}
+{"wait": 3}
+{"rawtap": 259}
+{"rawtap": 259}
+{"type": "ks"}
+{"wait": 5}
+{"click": {"xy": [206, 57]}}
+{"wait": 5}
+{"rawtap": 256}
+{"wait": 5}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}

@@ -1,0 +1,29 @@
+{"meta": {"world": "flat"}}
+// Riding a harnessed happy ghast: HappyGhast.travel / getRiddenInput for a controlling player
+// (look direction, forward / back, jump to rise), its flying speed, the rider seat.
+{"wait": 40}
+{"server": "tp golem 0.5 -60 1.5 0 0", "after": 10}
+{"server": "summon minecraft:happy_ghast 0.5 -60 5.5 {NoAI:1b,Rotation:[180f,0f],equipment:{body:{id:\"minecraft:white_harness\",count:1}}}", "after": 10}
+{"wait": 30}
+{"lookat": [0.5, -58.5, 3.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "riding", "timeout": 80}
+{"wait": 30}
+{"key": "key.jump", "down": true}
+{"wait": 30}
+{"key": "key.jump", "down": false}
+{"key": "key.forward", "down": true}
+{"wait": 40}
+{"turn": [300, 60], "ticks": 20}
+{"wait": 30}
+{"turn": [-200, -120], "ticks": 20}
+{"wait": 30}
+{"key": "key.forward", "down": false}
+{"key": "key.back", "down": true}
+{"wait": 20}
+{"key": "key.back", "down": false}
+{"wait": 40}
+{"tap": "key.sneak", "ticks": 2}
+{"until": "!riding", "timeout": 80}
+{"wait": 40}

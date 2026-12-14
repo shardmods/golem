@@ -1,0 +1,34 @@
+{"meta": {"world": "flat"}}
+// The in-bed chat screen (Gui.tick opens it while the player sleeps): escape sends STOP_SLEEPING,
+// the "Leave Bed" button too; text typed in bed survives the server waking the player
+// (onPlayerWokeUp -> a ChatScreen with that text), whose escape then keeps it as a draft.
+{"wait": 40}
+{"server": "difficulty peaceful", "after": 3}
+{"server": "time set 13000", "after": 3}
+{"server": "setblock 2 -60 0 minecraft:red_bed[facing=east,part=foot]", "after": 3}
+{"server": "setblock 3 -60 0 minecraft:red_bed[facing=east,part=head]", "after": 3}
+{"server": "tp golem 0.5 -60 0.5 -90 30", "after": 10}
+{"lookat": [2.5, -59.6, 0.5], "ticks": 5}
+{"wait": 3}
+{"tap": "key.use"}
+{"until": "screen", "timeout": 60}
+{"wait": 10}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}
+{"lookat": [2.5, -59.6, 0.5], "ticks": 5}
+{"tap": "key.use"}
+{"until": "screen", "timeout": 60}
+{"wait": 10}
+{"click": {"widget": "Leave Bed"}}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}
+{"lookat": [2.5, -59.6, 0.5], "ticks": 5}
+{"tap": "key.use"}
+{"until": "screen", "timeout": 60}
+{"wait": 5}
+{"type": "good night"}
+{"wait": 140}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}

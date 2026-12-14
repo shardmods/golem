@@ -1,0 +1,25 @@
+{"meta": {"world": "flat"}}
+// Death and respawn into another dimension (handleRespawn with a new level), drifting while dead,
+// then a dimension change without death (overworld teleport).
+{"wait": 40}
+{"server": "execute in minecraft:the_nether run spawnpoint golem 0 128 0", "after": 5}
+{"key": "key.forward", "down": true}
+{"wait": 10}
+{"cmd": "kill @s", "after": 2}
+{"until": "screen:DeathScreen", "timeout": 100}
+{"key": "key.forward", "down": false}
+{"wait": 30}
+{"click": {"widget": 0}}
+{"until": "alive", "timeout": 200}
+{"until": "noScreen", "timeout": 400}
+{"wait": 20}
+{"key": "key.forward", "down": true}
+{"wait": 20}
+{"key": "key.forward", "down": false}
+{"server": "execute in minecraft:overworld run tp golem 0.5 -60 0.5 0 0", "after": 5}
+{"until": "noScreen", "timeout": 400}
+{"wait": 20}
+{"key": "key.forward", "down": true}
+{"wait": 20}
+{"key": "key.forward", "down": false}
+{"wait": 20}

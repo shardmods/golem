@@ -1,0 +1,75 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "gamerule tnt_explodes false", "after": 2}
+{"server": "fill 0 -61 3 3 -61 3 minecraft:obsidian", "after": 2}
+{"server": "fill 0 -57 3 3 -57 3 minecraft:obsidian", "after": 2}
+{"server": "fill 0 -60 3 0 -58 3 minecraft:obsidian", "after": 2}
+{"server": "fill 3 -60 3 3 -58 3 minecraft:obsidian", "after": 2}
+{"server": "setblock -2 -60 2 minecraft:campfire[lit=false]", "after": 2}
+{"server": "setblock -1 -60 3 minecraft:candle[lit=false]", "after": 2}
+{"server": "setblock -3 -60 0 minecraft:tnt", "after": 2}
+{"server": "setblock 2 -60 -2 minecraft:candle_cake", "after": 2}
+{"server": "setblock -2 -59 -2 minecraft:netherrack", "after": 2}
+{"server": "setblock -2 -60 -2 minecraft:stone", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:flint_and_steel", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:fire_charge 8", "after": 2}
+{"wait": 5}
+{"note": "flint: inside the obsidian frame, on the inner face of the top (fire needs the portal)"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -57.0, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 30}
+{"server": "fill 1 -60 3 2 -58 3 minecraft:air", "after": 10}
+{"note": "flint: on the frame's bottom (fire survives)"}
+{"lookat": [1.5, -60.0, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 30}
+{"server": "fill 1 -60 3 2 -58 3 minecraft:air", "after": 10}
+{"note": "flint: campfire, candle, candle cake, tnt, netherrack top, grass side"}
+{"lookat": [-1.5, -59.6, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [-0.5, -59.7, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [2.5, -59.6, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [-2.5, -59.5, 0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [-1.5, -58.0, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [1.5, -60.0, 1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"server": "setblock -2 -60 2 minecraft:campfire[lit=false]", "after": 3}
+{"server": "setblock -3 -60 0 minecraft:tnt", "after": 3}
+{"server": "setblock -1 -60 3 minecraft:candle[lit=false]", "after": 3}
+{"server": "fill -4 -60 -4 4 -58 4 minecraft:air replace minecraft:fire", "after": 5}
+{"note": "fire charge: same targets"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -59.6, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [-0.5, -59.7, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [-2.5, -59.5, 0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [1.5, -60.0, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [1.5, -60.0, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 30}
+{"note": "fire charge into the air"}
+{"look": [0, -45], "ticks": 6}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}

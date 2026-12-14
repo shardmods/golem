@@ -1,0 +1,50 @@
+{"meta": {"world": "flat"}}
+// Two passengers: a camel with the player in front (controlling) and a villager behind, then a
+// boat with the player and a pig (Entity.addPassenger puts a player first; per-seat attachment
+// points, AbstractBoat seat offsets for two riders, rider positions while turning).
+{"wait": 40}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 10}
+{"server": "summon minecraft:camel 0.5 -60 3.5 {Tame:1b,NoAI:1b,Rotation:[0f,0f],equipment:{saddle:{id:\"minecraft:saddle\",count:1}}}", "after": 5}
+{"server": "summon minecraft:villager 0.5 -60 6.5 {NoAI:1b}", "after": 5}
+{"server": "ride @e[type=minecraft:villager,limit=1] mount @e[type=minecraft:camel,limit=1]", "after": 10}
+{"wait": 20}
+{"lookat": [0.5, -58.8, 3.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "riding", "timeout": 80}
+{"server": "data merge entity @e[type=minecraft:camel,limit=1] {NoAI:0b}", "after": 5}
+{"wait": 20}
+{"key": "key.forward", "down": true}
+{"wait": 30}
+{"turn": [400, 0], "ticks": 20}
+{"wait": 20}
+{"turn": [-250, 0], "ticks": 15}
+{"key": "key.forward", "down": false}
+{"wait": 20}
+{"tap": "key.sneak", "ticks": 2}
+{"until": "!riding", "timeout": 80}
+{"wait": 20}
+{"server": "kill @e[type=minecraft:camel]", "after": 2}
+{"server": "kill @e[type=minecraft:villager]", "after": 2}
+{"server": "fill -6 -61 8 6 -61 20 minecraft:water", "after": 5}
+{"server": "tp golem 0.5 -60 7.5 0 0", "after": 10}
+{"server": "summon minecraft:oak_boat 0.5 -60.5 10.5 {Rotation:[0f,0f]}", "after": 5}
+{"server": "summon minecraft:pig 0.5 -60 12.5 {NoAI:1b}", "after": 5}
+{"server": "ride @e[type=minecraft:pig,limit=1] mount @e[type=minecraft:oak_boat,limit=1]", "after": 10}
+{"wait": 20}
+{"lookat": [0.5, -60.2, 10.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "riding", "timeout": 80}
+{"wait": 10}
+{"key": "key.forward", "down": true}
+{"wait": 30}
+{"key": "key.left", "down": true}
+{"wait": 25}
+{"key": "key.left", "down": false}
+{"wait": 20}
+{"key": "key.forward", "down": false}
+{"wait": 30}
+{"tap": "key.sneak", "ticks": 2}
+{"until": "!riding", "timeout": 80}
+{"wait": 20}

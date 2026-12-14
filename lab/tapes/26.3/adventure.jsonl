@@ -1,0 +1,98 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "setblock 0 -60 2 minecraft:stone", "after": 2}
+{"server": "setblock 1 -60 2 minecraft:dirt", "after": 2}
+{"server": "setblock -1 -60 2 minecraft:oak_log", "after": 2}
+{"server": "setblock 2 -60 1 minecraft:oak_door", "after": 2}
+{"server": "setblock -2 -60 1 minecraft:chest", "after": 2}
+{"server": "setblock 2 -60 -1 minecraft:lever", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:diamond_pickaxe[can_break={blocks:\"minecraft:stone\"}]", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:diamond_pickaxe", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:cobblestone[can_place_on={blocks:\"minecraft:grass_block\"}] 8", "after": 2}
+{"server": "item replace entity golem hotbar.3 with minecraft:cobblestone 8", "after": 2}
+{"server": "item replace entity golem hotbar.4 with minecraft:water_bucket", "after": 2}
+{"server": "item replace entity golem hotbar.5 with minecraft:oak_log[can_place_on={blocks:[\"minecraft:stone\",\"minecraft:dirt\"]}] 4", "after": 2}
+{"server": "item replace entity golem hotbar.6 with minecraft:flint_and_steel[can_place_on={blocks:\"minecraft:grass_block\"}]", "after": 2}
+{"server": "item replace entity golem hotbar.7 with minecraft:bone_meal 4", "after": 2}
+{"wait": 5}
+{"cmd": "gamemode adventure", "after": 10}
+{"note": "adventure: can_break pickaxe on stone (breaks) and on dirt (no)"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.0], "ticks": 8}
+{"key": "key.attack", "down": true}
+{"wait": 40}
+{"key": "key.attack", "down": false}
+{"wait": 5}
+{"lookat": [1.5, -59.5, 2.0], "ticks": 8}
+{"key": "key.attack", "down": true}
+{"wait": 20}
+{"key": "key.attack", "down": false}
+{"wait": 5}
+{"note": "plain pickaxe on the log (no)"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [-0.5, -59.5, 2.0], "ticks": 8}
+{"key": "key.attack", "down": true}
+{"wait": 20}
+{"key": "key.attack", "down": false}
+{"wait": 5}
+{"note": "can_place_on cobblestone on grass (ok), on the log (no); plain cobblestone (no)"}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -60.0, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [-0.5, -59.0, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"tap": "key.hotbar.4", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -60.0, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"note": "water bucket (no), log on dirt side (ok), flint on grass (ok), bone meal on grass (no)"}
+{"tap": "key.hotbar.5", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -60.0, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -59.5, 1.95], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"tap": "key.hotbar.7", "ticks": 1}
+{"wait": 3}
+{"lookat": [-0.5, -60.0, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"tap": "key.hotbar.8", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -60.0, -2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"note": "adventure: door, chest, lever still work"}
+{"tap": "key.hotbar.9", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -59.5, 1.2], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [2.5, -59.5, 1.2], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"lookat": [-1.5, -59.5, 1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 5}
+{"until": "screen", "timeout": 40}
+{"wait": 5}
+{"raw": 256, "down": true}
+{"wait": 1}
+{"raw": 256, "down": false}
+{"wait": 10}
+{"lookat": [2.5, -59.6, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 6}
+{"cmd": "gamemode survival", "after": 10}

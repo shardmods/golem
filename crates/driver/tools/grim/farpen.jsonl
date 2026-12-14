@@ -1,0 +1,8 @@
+# The real client teleported into a far pen (shared with 3 golem bots) on a busy server
+# (loader.py with LOAD_REAL_PEN=1), then random play without the inventory; see README "Anticheat".
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "tp golem 203.5 -60 203.5 0 0", "after": 40}
+{"note": "in the far pen"}
+{"fuzz": {"seed": 4242, "ticks": 2400, "gui": false, "actions": false}}
+{"wait": 20}

@@ -1,0 +1,17 @@
+{"meta":{"world":"flat","timeout":300}}
+{"wait":20}
+{"key":"key.forward","down":true}
+{"wait":20}
+{"tap":"key.jump","ticks":2}
+{"wait":20}
+{"turn":[300,40],"ticks":10}
+{"key":"key.forward","down":false}
+{"chat":"hello world"}
+{"cmd":"gamemode creative"}
+{"wait":10}
+{"tap":"key.inventory"}
+{"until":"screen","timeout":40}
+{"wait":5}
+{"rawtap":256}
+{"until":"noScreen","timeout":40}
+{"wait":20}

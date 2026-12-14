@@ -1,0 +1,9 @@
+[package]
+name = "golem-verify"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+golem = { path = "../../golem" }
+golem-proto = { path = "../proto" }
+golem-client = { path = "../client" }

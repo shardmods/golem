@@ -1,0 +1,23 @@
+# Real client pushed by golem bots (ice); see crates/driver/tools/push/README.md
+{"meta": {"world": "flat", "timeout": 300}}
+{"wait": 40}
+{"server": "forceload add 88 88 112 112", "after": 40}
+{"server": "fill 94 -61 94 106 -61 106 minecraft:ice", "after": 5}
+{"server": "tp golem 100.5 -60 100.5 0 0", "after": 20}
+{"note": "push phase 1: bots walk into the player"}
+{"wait": 300}
+{"note": "player walks into the standing bots"}
+{"key": "key.forward", "down": true}
+{"wait": 30}
+{"key": "key.forward", "down": false}
+{"turn": [600, 0], "ticks": 10}
+{"key": "key.forward", "down": true}
+{"wait": 20}
+{"key": "key.forward", "down": false}
+{"wait": 40}
+{"server": "forceload add 88 88 112 112", "after": 40}
+{"key": "key.sneak", "down": true}
+{"note": "push phase 2 (sneaking)"}
+{"wait": 200}
+{"key": "key.sneak", "down": false}
+{"wait": 100}

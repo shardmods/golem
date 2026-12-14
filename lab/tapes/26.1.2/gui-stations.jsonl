@@ -1,0 +1,81 @@
+{"meta": {"world": "flat"}}
+// Screens with buttons (GUI 320x240): enchanting (option 0 at 186,60), stonecutter (recipe 0 at
+// 132,60), loom (pattern 0 at 139,57), crafter (slot toggles), beacon on a 3x3 iron base (haste at
+// 109,43, confirm at 220,128), plus smithing table, grindstone and cartography table slot clicks.
+{"wait": 40}
+{"server": "xp add golem 30 levels", "after": 3}
+{"server": "give golem minecraft:iron_sword 1", "after": 3}
+{"server": "give golem minecraft:lapis_lazuli 10", "after": 3}
+{"server": "give golem minecraft:stone 8", "after": 3}
+{"server": "give golem minecraft:white_banner 1", "after": 3}
+{"server": "give golem minecraft:red_dye 2", "after": 3}
+{"server": "give golem minecraft:iron_ingot 1", "after": 3}
+{"server": "tp golem 0.5 -60 0.5 -90 0", "after": 10}
+{"server": "setblock 2 -60 0 minecraft:enchanting_table", "after": 5}
+{"lookat": [2.5, -59.5, 0.5], "ticks": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 29, "shift": true}}
+{"click": {"slot": 30, "shift": true}}
+{"wait": 10}
+{"click": {"xy": [186, 60]}}
+{"wait": 5}
+{"click": {"slot": 0, "shift": true}}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"server": "setblock 2 -60 0 minecraft:stonecutter", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 31, "shift": true}}
+{"wait": 5}
+{"click": {"xy": [132, 60]}}
+{"wait": 3}
+{"click": {"slot": 1, "shift": true}}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"server": "setblock 2 -60 0 minecraft:loom", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 32, "shift": true}}
+{"click": {"slot": 33, "shift": true}}
+{"wait": 5}
+{"click": {"xy": [139, 57]}}
+{"wait": 3}
+{"click": {"slot": 3, "shift": true}}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"server": "setblock 2 -60 0 minecraft:crafter[orientation=up_east]", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 0}}
+{"click": {"slot": 4}}
+{"click": {"slot": 0}}
+{"click": {"slot": 9, "shift": true}}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"server": "fill 1 -61 -1 3 -61 1 minecraft:iron_block", "after": 3}
+{"server": "item replace entity golem hotbar.8 with minecraft:iron_ingot", "after": 3}
+{"server": "setblock 2 -60 0 minecraft:beacon", "after": 100}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 10}
+{"click": {"slot": 36, "shift": true}}
+{"wait": 5}
+{"click": {"xy": [109, 43]}}
+{"wait": 3}
+{"click": {"xy": [220, 128]}}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"server": "setblock 2 -60 0 minecraft:grindstone[face=floor,facing=west]", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 30, "shift": true}}
+{"click": {"slot": 2, "shift": true}}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}

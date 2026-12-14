@@ -1,0 +1,49 @@
+# golem-loop budget and policy. Every cap is enforced from the persistent ledger
+# (tools/loop/state/ledger.jsonl), over rolling windows, so repeated runs on one day share them.
+# When a cap would be exceeded the loop stops that step cleanly and says which cap.
+
+[boat]
+# Sandbox starts the loop may use. The account allows 200 per rolling 24 h and 60 per hour,
+# shared with all other work; paid extra starts are never bought (the loop refuses to start a
+# sandbox if `boat limits` says the next start would cost money or the plan window is full).
+starts_per_24h = 120
+starts_per_hour = 40
+# Leave at least this many of the ACCOUNT's own remaining daily starts for other work.
+account_reserve = 30
+# Sandboxes per recording batch (each runs its jobs one after another).
+max_sandboxes_per_batch = 3
+machine_type = "default"
+
+[agents]
+# Headless `claude -p` fix runs.
+per_24h = 4
+dollars_per_24h = 25.0
+dollars_per_agent = 10.0
+max_turns = 200
+wall_minutes_per_agent = 120
+model = "claude-opus-5-5"
+# A cluster gets at most this many fix attempts, ever; then it stays in OPEN.md for a human.
+max_attempts_per_cluster = 2
+
+[cycle]
+wall_minutes = 360
+scripts = 6
+versions = ["26.1.2", "26.2", "26.3"]
+
+[recording]
+# Fall back to recording on this machine (through `heavy`) when boat itself is unreachable or
+# broken (never to get around a budget cap). Needs a local lab install at local_lab
+# (see tools/loop/README.md); without one, the fallback is reported as unavailable.
+local_fallback = true
+local_lab = "~/.cache/golem-lab"
+
+[land]
+# A fix touching any of these is never landed; it is flagged for a human with its diff.
+protected = [
+    "crates/verify/**", "recorder/**", "lab/tapes/**", "*.tape", "**/*.tape",
+    "**/golden/**", "crates/*/data/**", "golem/src/data/**",
+    "lab/record", "lab/sandbox/**", "lab/worlds/**", "lab/setup/**", "tools/loop/**",
+]
+# Paths another agent is working in right now (fixes there are flagged, not landed).
+# Remove entries when that work has landed.
+held = []

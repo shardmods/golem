@@ -1,0 +1,85 @@
+# Obstacle course on a superflat world. Ground top block is y=-61, feet level is y=-60.
+# The lane is x=-1..1 and runs toward +Z (the direction a fresh player faces) from spawn (0,-60,0).
+setworldspawn 0 -60 0
+forceload add -48 -16 47 95
+# 1. slabs (z 3-5), top slabs as a low ceiling step (z 5)
+fill -1 -60 3 1 -60 4 minecraft:stone_slab
+fill -1 -60 5 1 -60 5 minecraft:stone_slab[type=double]
+# 2. stairs up to a platform, then a drop (z 6-11)
+fill -1 -60 6 1 -60 6 minecraft:stone_stairs[facing=south]
+fill -1 -60 7 1 -60 11 minecraft:stone
+fill -1 -59 7 1 -59 7 minecraft:stone_stairs[facing=south]
+fill -1 -59 8 1 -59 11 minecraft:stone
+fill -1 -58 8 1 -58 8 minecraft:stone_stairs[facing=south]
+fill -1 -58 9 1 -58 11 minecraft:stone
+# 3. water, two deep (z 13-16)
+fill -1 -62 13 1 -61 16 minecraft:water
+# 4. ice and blue ice (z 18-23)
+fill -1 -61 18 1 -61 20 minecraft:ice
+fill -1 -61 21 1 -61 23 minecraft:blue_ice
+# 5. slime and honey (z 25-28)
+fill -1 -61 25 1 -61 26 minecraft:slime_block
+fill -1 -61 27 1 -61 28 minecraft:honey_block
+# 6. soul sand (z 30-32)
+fill -1 -61 30 1 -61 32 minecraft:soul_sand
+# 7. cobweb curtain (z 34)
+fill -1 -60 34 1 -59 34 minecraft:cobweb
+# 8. powder snow, one deep (z 36-38); two deep traps a player without leather boots
+fill -1 -61 36 1 -61 38 minecraft:powder_snow
+# 9. fence line with an open gate in the middle (z 40)
+setblock -1 -60 40 minecraft:oak_fence
+setblock 1 -60 40 minecraft:oak_fence
+setblock 0 -60 40 minecraft:oak_fence_gate[facing=south,open=true]
+# 10. wall with an open door (z 42)
+fill -1 -60 42 1 -58 42 minecraft:stone
+setblock 0 -60 42 minecraft:oak_door[half=lower,facing=south,open=true]
+setblock 0 -59 42 minecraft:oak_door[half=upper,facing=south,open=true]
+# 11. closed bottom trapdoors as a 3/16 step (z 44), carpet (z 45)
+fill -1 -60 44 1 -60 44 minecraft:oak_trapdoor[half=bottom,open=false]
+fill -1 -60 45 1 -60 45 minecraft:white_carpet
+# 12. scaffolding (z 47-48)
+fill -1 -60 47 1 -60 48 minecraft:scaffolding
+# 13. ladder up a 4-high wall (z 50-52), vines down the far side (z 53)
+fill -1 -60 51 1 -57 52 minecraft:stone
+fill 0 -60 50 0 -57 50 minecraft:ladder[facing=north]
+fill 0 -60 53 0 -57 53 minecraft:vine[north=true]
+# 14. bubble columns in a three-deep pool (z 56-58): up at z 56, down at z 58
+fill -1 -63 56 1 -61 58 minecraft:water
+setblock 0 -64 56 minecraft:soul_sand
+setblock 0 -64 58 minecraft:magma_block
+fill 0 -63 56 0 -61 56 minecraft:bubble_column[drag=false]
+fill 0 -63 58 0 -61 58 minecraft:bubble_column[drag=true]
+# 15. finish pad
+fill -1 -61 60 1 -61 62 minecraft:gold_block
+# Side lane east (x 4-9): lava pit, containers and workstations
+fill 5 -61 14 7 -61 16 minecraft:lava
+setblock 4 -60 3 minecraft:chest[facing=west]
+item replace block 4 -60 3 container.0 with minecraft:diamond 16
+item replace block 4 -60 3 container.1 with minecraft:oak_planks 64
+item replace block 4 -60 3 container.2 with minecraft:stick 32
+item replace block 4 -60 3 container.3 with minecraft:iron_ingot 20
+item replace block 4 -60 3 container.4 with minecraft:cooked_beef 16
+item replace block 4 -60 3 container.9 with minecraft:iron_sword 1
+item replace block 4 -60 3 container.10 with minecraft:bow 1
+item replace block 4 -60 3 container.11 with minecraft:arrow 64
+item replace block 4 -60 3 container.12 with minecraft:cobblestone 64
+item replace block 4 -60 3 container.13 with minecraft:raw_iron 8
+item replace block 4 -60 3 container.14 with minecraft:coal 8
+item replace block 4 -60 3 container.26 with minecraft:elytra 1
+setblock 4 -60 5 minecraft:crafting_table
+setblock 4 -60 7 minecraft:furnace[facing=west]
+setblock 4 -60 9 minecraft:anvil[facing=north]
+setblock 4 -60 11 minecraft:barrel[facing=west]
+item replace block 4 -60 11 container.0 with minecraft:emerald 64
+# Side lane west (x -12..-5): pond for swimming and boats (4 deep is impossible on superflat: 3 deep)
+fill -12 -63 3 -5 -61 20 minecraft:water
+fill -13 -61 2 -13 -61 21 minecraft:stone
+# Mobs: targets that hold still, a villager to trade with, a penned saddled horse, a boat on the pond
+summon minecraft:zombie 4.5 -60 20.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+summon minecraft:cow 6.5 -60 20.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b}
+summon minecraft:villager 4.5 -60 24.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,VillagerData:{profession:"minecraft:farmer",level:2,type:"minecraft:plains"}}
+fill 3 -60 27 7 -60 31 minecraft:oak_fence hollow
+setblock 3 -60 29 minecraft:oak_fence_gate[facing=west,open=false]
+summon minecraft:horse 5.5 -60 29.5 {Tame:1b,PersistenceRequired:1b,Silent:1b,equipment:{saddle:{id:"minecraft:saddle",count:1}}}
+summon minecraft:oak_boat -8.5 -60.5 6.5
+forceload remove all

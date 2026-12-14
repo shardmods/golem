@@ -1,0 +1,130 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "setblock 0 -60 2 minecraft:stone", "after": 2}
+{"server": "setblock 1 -60 2 minecraft:oak_log", "after": 2}
+{"server": "effect give golem minecraft:hunger 10 255 true", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:bow", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:cooked_beef 8", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:iron_pickaxe", "after": 2}
+{"server": "item replace entity golem hotbar.3 with minecraft:shield", "after": 2}
+{"server": "item replace entity golem hotbar.4 with minecraft:stone 4", "after": 2}
+{"server": "item replace entity golem hotbar.8 with minecraft:arrow 32", "after": 2}
+{"wait": 100}
+{"look": [0, -10], "ticks": 6}
+{"note": "bow drawn: number key"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 5}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"note": "bow drawn: scroll down / up"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"scroll": -1}
+{"wait": 5}
+{"scroll": 1}
+{"wait": 5}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"note": "bow drawn: drop key, swap offhand"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 8}
+{"tap": "key.drop", "ticks": 1}
+{"wait": 5}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"server": "item replace entity golem hotbar.0 with minecraft:bow", "after": 2}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 8}
+{"tap": "key.swapOffhand", "ticks": 1}
+{"wait": 8}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"tap": "key.swapOffhand", "ticks": 1}
+{"wait": 5}
+{"note": "eating: swap offhand, scroll, drop"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"tap": "key.swapOffhand", "ticks": 1}
+{"wait": 10}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"tap": "key.swapOffhand", "ticks": 1}
+{"wait": 5}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"scroll": 1}
+{"wait": 5}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"tap": "key.drop", "ticks": 1}
+{"wait": 10}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"note": "mining: number key, scroll, drop, swap offhand mid-break"}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -59.5, 2.0], "ticks": 8}
+{"key": "key.attack", "down": true}
+{"wait": 8}
+{"tap": "key.hotbar.5", "ticks": 1}
+{"wait": 6}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 6}
+{"scroll": 1}
+{"wait": 5}
+{"scroll": -1}
+{"wait": 5}
+{"tap": "key.drop", "ticks": 1}
+{"wait": 6}
+{"key": "key.attack", "down": false}
+{"wait": 5}
+{"server": "item replace entity golem hotbar.2 with minecraft:iron_pickaxe", "after": 2}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"key": "key.attack", "down": true}
+{"wait": 8}
+{"tap": "key.swapOffhand", "ticks": 1}
+{"wait": 10}
+{"tap": "key.swapOffhand", "ticks": 1}
+{"wait": 30}
+{"key": "key.attack", "down": false}
+{"wait": 5}
+{"note": "shield up: switch slot, use with other hand"}
+{"server": "item replace entity golem weapon.offhand with minecraft:shield", "after": 2}
+{"tap": "key.hotbar.5", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -59.5, 3.0], "ticks": 8}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 10}
+{"key": "key.use", "down": false}
+{"wait": 10}
+{"note": "attack while using (bow drawn)"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"look": [0, -10], "ticks": 6}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 10}
+{"key": "key.use", "down": false}
+{"wait": 10}

@@ -1,0 +1,64 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "fill -3 -63 4 3 -61 9 minecraft:water", "after": 2}
+{"server": "setblock 2 -60 -2 minecraft:end_portal_frame[facing=north]", "after": 2}
+{"server": "setblock -2 -60 -2 minecraft:end_portal_frame[facing=north,eye=true]", "after": 2}
+{"server": "summon minecraft:cow -3.5 -60 1.5 {NoAI:1b}", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:ender_pearl 4", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:ender_eye 4", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:fishing_rod", "after": 2}
+{"wait": 5}
+{"note": "ender pearl: throw, cooldown, throw again"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"look": [0, -20], "ticks": 6}
+{"tap": "key.use", "ticks": 1}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"wait": 40}
+{"tap": "key.use", "ticks": 1}
+{"wait": 60}
+{"server": "tp golem 0.5 -60 0.5 0 0", "after": 20}
+{"note": "eye of ender: into a frame, into a filled frame, in the air"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [-1.5, -59.2, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"look": [0, -20], "ticks": 6}
+{"tap": "key.use", "ticks": 1}
+{"wait": 30}
+{"note": "fishing rod: cast into water, wait, reel in"}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"look": [0, 20], "ticks": 6}
+{"tap": "key.use", "ticks": 1}
+{"wait": 50}
+{"tap": "key.use", "ticks": 1}
+{"wait": 20}
+{"note": "fishing rod: cast and reel right away"}
+{"tap": "key.use", "ticks": 1}
+{"wait": 4}
+{"tap": "key.use", "ticks": 1}
+{"wait": 15}
+{"note": "fishing rod: hook the cow and pull"}
+{"lookat": [-3.5, -59.3, 1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 25}
+{"tap": "key.use", "ticks": 1}
+{"wait": 20}
+{"note": "fishing rod: cast, switch slot (line breaks)"}
+{"look": [0, 20], "ticks": 6}
+{"tap": "key.use", "ticks": 1}
+{"wait": 20}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"wait": 10}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"wait": 5}

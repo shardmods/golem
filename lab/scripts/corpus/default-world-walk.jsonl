@@ -1,0 +1,25 @@
+{"meta": {"world": "default", "timeout": 600}}
+{"wait": 60}
+{"key": "key.forward", "down": true}
+{"key": "key.jump", "down": true}
+{"wait": 80}
+{"turn": [400, 60], "ticks": 20}
+{"wait": 60}
+{"key": "key.sprint", "down": true}
+{"wait": 100}
+{"turn": [-800, 0], "ticks": 40}
+{"wait": 60}
+{"key": "key.sprint", "down": false}
+{"key": "key.jump", "down": false}
+{"wait": 40}
+{"key": "key.forward", "down": false}
+{"look": [0, 70], "ticks": 10}
+{"key": "key.attack", "down": true}
+{"wait": 60}
+{"key": "key.attack", "down": false}
+{"wait": 10}
+{"turn": [600, -300], "ticks": 20}
+{"key": "key.forward", "down": true}
+{"wait": 100}
+{"key": "key.forward", "down": false}
+{"wait": 20}

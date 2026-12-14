@@ -1,0 +1,67 @@
+{"meta": {"world": "flat"}}
+// Own inventory: left/right drag-distribute, double-click pickup-all, shift-clicks, hotbar/offhand/drop
+// keys over slots, crafting grid and its result, armor via shift-click.
+{"wait": 40}
+{"server": "give golem minecraft:cobblestone 64", "after": 3}
+{"server": "give golem minecraft:oak_planks 20", "after": 3}
+{"server": "give golem minecraft:stick 7", "after": 3}
+{"server": "give golem minecraft:dirt 33", "after": 3}
+{"server": "give golem minecraft:iron_helmet 1", "after": 3}
+{"wait": 10}
+{"tap": "key.inventory"}
+{"until": "screen:InventoryScreen", "timeout": 40}
+{"wait": 5}
+{"click": {"slot": 36}}
+{"hover": 9}
+{"button": 0, "down": true}
+{"wait": 1}
+{"hover": 10}
+{"hover": 11}
+{"hover": 12}
+{"button": 0, "down": false}
+{"wait": 1}
+{"wait": 2}
+{"click": {"slot": 9}}
+{"hover": 13}
+{"button": 1, "down": true}
+{"wait": 1}
+{"hover": 14}
+{"hover": 15}
+{"hover": 16}
+{"button": 1, "down": false}
+{"wait": 1}
+{"click": {"slot": 17}}
+{"click": {"slot": 9}}
+{"drag": [23, 24, 25], "button": 1}
+{"click": {"slot": 26}}
+{"wait": 2}
+{"click": {"slot": 10, "double": true}}
+{"click": {"slot": 36}}
+{"wait": 2}
+{"click": {"slot": 37, "shift": true}}
+{"click": {"slot": 40, "shift": true}}
+{"click": {"slot": 41}}
+{"click": {"slot": 1}}
+{"click": {"slot": 9}}
+{"click": {"slot": 2, "button": 1}}
+{"click": {"slot": 4, "button": 1}}
+{"click": {"slot": 0}}
+{"click": {"slot": 22}}
+{"click": {"slot": 0, "shift": true}}
+{"wait": 2}
+{"hover": 20}
+{"tap": "key.hotbar.4"}
+{"wait": 2}
+{"hover": 21}
+{"tap": "key.swapOffhand"}
+{"wait": 2}
+{"hover": 38}
+{"tap": "key.drop"}
+{"wait": 2}
+{"click": {"slot": 45, "shift": true}}
+{"click": {"slot": 39}}
+{"click": {"xy": [20, 20]}}
+{"wait": 3}
+{"tap": "key.inventory"}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}

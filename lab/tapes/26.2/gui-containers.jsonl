@@ -1,0 +1,114 @@
+{"meta": {"world": "flat"}}
+// Shift-click and drag-distribute in a chest, a barrel, a hopper, a dispenser, a shulker box and a
+// crafting table, each placed in front of the player by the server.
+{"wait": 40}
+{"server": "give golem minecraft:cobblestone 64", "after": 3}
+{"server": "give golem minecraft:oak_planks 32", "after": 3}
+{"server": "give golem minecraft:dirt 17", "after": 3}
+{"server": "tp golem 0.5 -60 0.5 -90 0", "after": 10}
+{"server": "setblock 2 -60 0 minecraft:chest[facing=west]", "after": 5}
+{"lookat": [2.5, -59.5, 0.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 54, "shift": true}}
+{"click": {"slot": 55}}
+{"hover": 0}
+{"button": 0, "down": true}
+{"wait": 1}
+{"hover": 1}
+{"hover": 2}
+{"hover": 3}
+{"hover": 4}
+{"button": 0, "down": false}
+{"wait": 1}
+{"click": {"slot": 1, "shift": true}}
+{"click": {"slot": 3, "double": true}}
+{"click": {"slot": 20}}
+{"click": {"slot": 56, "shift": true}}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"server": "setblock 2 -60 0 minecraft:barrel[facing=west]", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 0, "shift": true}}
+{"click": {"slot": 4, "shift": true}}
+{"click": {"slot": 54}}
+{"hover": 5}
+{"button": 1, "down": true}
+{"wait": 1}
+{"hover": 6}
+{"hover": 7}
+{"button": 1, "down": false}
+{"wait": 1}
+{"click": {"slot": 8}}
+{"wait": 3}
+{"tap": "key.inventory"}
+{"until": "noScreen", "timeout": 40}
+{"server": "setblock 2 -60 0 minecraft:hopper", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 32, "shift": true}}
+{"click": {"slot": 0, "shift": true}}
+{"click": {"slot": 33}}
+{"hover": 0}
+{"button": 0, "down": true}
+{"wait": 1}
+{"hover": 1}
+{"hover": 2}
+{"button": 0, "down": false}
+{"wait": 1}
+{"click": {"slot": 4}}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"server": "setblock 2 -60 0 minecraft:dispenser[facing=west]", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 36, "shift": true}}
+{"click": {"slot": 37}}
+{"hover": 0}
+{"button": 0, "down": true}
+{"wait": 1}
+{"hover": 4}
+{"hover": 8}
+{"button": 0, "down": false}
+{"wait": 1}
+{"click": {"slot": 4, "shift": true}}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"server": "setblock 2 -60 0 minecraft:shulker_box[facing=west]", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 54, "shift": true}}
+{"click": {"slot": 0, "double": true}}
+{"click": {"slot": 26}}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"server": "setblock 2 -60 0 minecraft:crafting_table", "after": 5}
+{"tap": "key.use"}
+{"until": "container", "timeout": 60}
+{"wait": 5}
+{"click": {"slot": 38}}
+{"hover": 1}
+{"button": 0, "down": true}
+{"wait": 1}
+{"hover": 2}
+{"hover": 4}
+{"hover": 5}
+{"button": 0, "down": false}
+{"wait": 1}
+{"click": {"slot": 0, "shift": true}}
+{"click": {"slot": 1, "shift": true}}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}

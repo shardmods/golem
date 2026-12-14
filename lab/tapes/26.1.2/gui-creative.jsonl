@@ -1,0 +1,48 @@
+{"meta": {"world": "flat"}}
+// Creative inventory: tab clicks (GUI 320x240: panel at 62,52, tabs above and below it), wheel
+// scrolling, picking from the grid (shift = full stack), placing into the hotbar, throwing outside,
+// hotbar keys over grid slots, the inventory tab with the destroy slot (shift = clear all), the
+// search tab (chat key) last.
+{"wait": 40}
+{"cmd": "gamemode creative"}
+{"wait": 10}
+{"tap": "key.inventory"}
+{"until": "screen:CreativeModeInventoryScreen", "timeout": 40}
+{"wait": 5}
+{"click": {"xy": [102, 36]}}
+{"wait": 3}
+{"hover": 10}
+{"scroll": -2}
+{"wait": 3}
+{"click": {"slot": 3}}
+{"click": {"slot": 47}}
+{"click": {"slot": 5, "shift": true}}
+{"click": {"slot": 48}}
+{"click": {"slot": 7, "button": 1}}
+{"click": {"xy": [20, 120]}}
+{"hover": 12}
+{"tap": "key.hotbar.6"}
+{"hover": 46}
+{"tap": "key.drop"}
+{"wait": 2}
+{"click": {"xy": [75, 204]}}
+{"wait": 3}
+{"scroll": 3}
+{"click": {"slot": 9}}
+{"click": {"slot": 53}}
+{"click": {"xy": [244, 204]}}
+{"wait": 3}
+{"click": {"slot": 38}}
+{"click": {"slot": 12}}
+{"click": {"slot": 39}}
+{"click": {"slot": 46}}
+{"click": {"slot": 40, "shift": true}}
+{"click": {"slot": 46, "shift": true}}
+{"wait": 3}
+{"click": {"xy": [129, 36]}}
+{"wait": 3}
+{"tap": "key.chat"}
+{"wait": 3}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 10}

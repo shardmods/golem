@@ -1,0 +1,43 @@
+{"meta": {"world": "course"}}
+{"wait": 40}
+{"server": "kill @e[type=minecraft:oak_boat]", "after": 5}
+{"server": "summon minecraft:oak_boat -8.5 -60.4 4.5", "after": 5}
+{"wait": 10}
+{"server": "tp golem -8.5 -60 2.2 0 0", "after": 10}
+{"lookat": [-8.5, -60.2, 4.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "riding", "timeout": 60}
+{"wait": 10}
+{"look": [0, 10], "ticks": 5}
+{"key": "key.forward", "down": true}
+{"wait": 60}
+{"key": "key.left", "down": true}
+{"wait": 20}
+{"key": "key.left", "down": false}
+{"key": "key.right", "down": true}
+{"wait": 30}
+{"key": "key.right", "down": false}
+{"wait": 20}
+{"key": "key.forward", "down": false}
+{"wait": 10}
+{"key": "key.back", "down": true}
+{"wait": 20}
+{"key": "key.back", "down": false}
+{"key": "key.left", "down": true}
+{"wait": 15}
+{"key": "key.left", "down": false}
+{"key": "key.right", "down": true}
+{"wait": 15}
+{"key": "key.right", "down": false}
+{"turn": [400, 0], "ticks": 10}
+{"wait": 10}
+{"key": "key.forward", "down": true}
+{"key": "key.sprint", "down": true}
+{"wait": 40}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 20}
+{"tap": "key.sneak", "ticks": 2}
+{"until": "!riding", "timeout": 60}
+{"wait": 30}

@@ -1,0 +1,23 @@
+{"meta": {"world": "flat"}}
+// Minecart on rails: a vehicle the client does not simulate (server-driven, interpolated), pushed
+// by the rider's input; mounting, riding, dismounting.
+{"wait": 40}
+{"server": "fill 0 -60 2 0 -60 40 minecraft:rail", "after": 5}
+{"server": "tp golem 1.5 -60 3.5 90 20", "after": 5}
+{"server": "summon minecraft:minecart 0.5 -60 3.5", "after": 10}
+{"wait": 10}
+{"lookat": [0.5, -59.8, 3.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "riding", "timeout": 60}
+{"wait": 10}
+{"look": [0, 10], "ticks": 5}
+{"key": "key.forward", "down": true}
+{"wait": 60}
+{"key": "key.forward", "down": false}
+{"wait": 40}
+{"turn": [200, 0], "ticks": 10}
+{"wait": 20}
+{"tap": "key.sneak", "ticks": 2}
+{"until": "!riding", "timeout": 60}
+{"wait": 30}

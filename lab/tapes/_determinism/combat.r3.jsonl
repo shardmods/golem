@@ -1,0 +1,78 @@
+{"meta": {"world": "course"}}
+{"wait": 40}
+{"server": "give golem minecraft:iron_sword 1", "after": 5}
+{"wait": 5}
+{"server": "tp golem 2.9 -60 20.5 -90 0", "after": 10}
+{"lookat": [4.5, -59.0, 20.5], "ticks": 5}
+{"wait": 10}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 14}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 3}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 20}
+{"key": "key.sprint", "down": true}
+{"key": "key.forward", "down": true}
+{"wait": 3}
+{"tap": "key.attack", "ticks": 1}
+{"key": "key.forward", "down": false}
+{"key": "key.sprint", "down": false}
+{"wait": 15}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 7}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 20}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 14}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 14}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 14}
+{"lookat": [6.5, -59.3, 20.5], "ticks": 5}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 10}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"server": "summon minecraft:zombie 2.5 -60 16.5 {equipment:{head:{id:\"minecraft:leather_helmet\",count:1}}}", "after": 5}
+{"wait": 5}
+{"server": "tp golem 2.5 -60 20.5 180 0", "after": 10}
+{"wait": 5}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"lookat": [2.5, -59.2, 19.0], "ticks": 2}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 11}
+{"wait": 20}
+{"server": "kill @e[type=minecraft:zombie,nbt=!{NoAI:1b}]", "after": 5}
+{"wait": 20}

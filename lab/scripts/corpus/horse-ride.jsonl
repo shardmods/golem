@@ -1,0 +1,33 @@
+{"meta": {"world": "course"}}
+{"wait": 40}
+{"server": "tp golem -20.5 -60 30.5 0 0", "after": 10}
+{"server": "summon minecraft:horse -20.5 -60 32.5 {Tame:1b,NoAI:1b,equipment:{saddle:{id:\"minecraft:saddle\",count:1}}}", "after": 5}
+{"wait": 10}
+{"lookat": [-20.5, -59.0, 32.5], "ticks": 5}
+{"wait": 5}
+{"tap": "key.use", "ticks": 1}
+{"until": "riding", "timeout": 60}
+{"server": "data merge entity @e[type=minecraft:horse,limit=1,sort=nearest,x=-20,y=-60,z=32] {NoAI:0b}", "after": 5}
+{"wait": 10}
+{"key": "key.forward", "down": true}
+{"wait": 60}
+{"turn": [400, 0], "ticks": 20}
+{"wait": 20}
+{"key": "key.jump", "down": true}
+{"wait": 12}
+{"key": "key.jump", "down": false}
+{"wait": 30}
+{"key": "key.sprint", "down": true}
+{"wait": 30}
+{"key": "key.sprint", "down": false}
+{"key": "key.forward", "down": false}
+{"wait": 10}
+{"tap": "key.inventory", "ticks": 1}
+{"until": "screen", "timeout": 40}
+{"wait": 10}
+{"rawtap": 256}
+{"until": "noScreen", "timeout": 40}
+{"wait": 5}
+{"tap": "key.sneak", "ticks": 2}
+{"until": "!riding", "timeout": 60}
+{"wait": 30}

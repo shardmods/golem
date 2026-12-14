@@ -1,0 +1,96 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"server": "fill -4 -61 -4 4 -56 4 minecraft:stone hollow", "after": 2}
+{"server": "setblock 1 -61 2 minecraft:farmland", "after": 2}
+{"server": "setblock -1 -61 2 minecraft:farmland", "after": 2}
+{"server": "setblock 2 -61 -1 minecraft:farmland", "after": 2}
+{"server": "setblock 0 -61 3 minecraft:farmland", "after": 2}
+{"server": "setblock -2 -61 -2 minecraft:mycelium", "after": 2}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:wheat_seeds 16", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:brown_mushroom 8", "after": 2}
+{"server": "item replace entity golem hotbar.2 with minecraft:torch 8", "after": 2}
+{"server": "item replace entity golem hotbar.3 with minecraft:red_mushroom 8", "after": 2}
+{"server": "item replace entity golem hotbar.4 with minecraft:carrot 8", "after": 2}
+{"server": "item replace entity golem hotbar.5 with minecraft:pitcher_pod 2", "after": 2}
+{"wait": 40}
+{"note": "darkness: seeds on farmland (fail), mushrooms on stone (ok), mushroom on mycelium"}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -60.07, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -60.0, 0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.4", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -60.0, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [-1.5, -60.0, -1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "pitcher pod in the dark"}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -60.07, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "place a torch, plant next to it on the very next tick (client light)"}
+{"tap": "key.hotbar.3", "ticks": 1}
+{"wait": 3}
+{"lookat": [-0.5, -60.0, 1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 1}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 1}
+{"lookat": [-0.5, -60.07, 2.5], "ticks": 1}
+{"tap": "key.use", "ticks": 1}
+{"wait": 15}
+{"note": "torch light: mushroom next to the torch fails (>= 13), farther ok"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -60.0, 1.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"lookat": [-2.5, -60.0, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "seeds after the server's light arrived"}
+{"tap": "key.hotbar.5", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -60.07, -0.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"note": "break the torch (light goes away), plant again"}
+{"lookat": [-0.5, -60.6, 1.5], "ticks": 8}
+{"tap": "key.attack", "ticks": 1}
+{"wait": 2}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -60.07, 2.5], "ticks": 2}
+{"tap": "key.use", "ticks": 1}
+{"wait": 15}
+{"note": "open the roof: sky light"}
+{"server": "fill -4 -56 -4 4 -56 4 minecraft:air", "after": 40}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"lookat": [1.5, -60.07, 2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"lookat": [2.5, -60.0, -2.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}
+{"tap": "key.hotbar.6", "ticks": 1}
+{"wait": 3}
+{"lookat": [0.5, -60.07, 3.5], "ticks": 8}
+{"tap": "key.use", "ticks": 1}
+{"wait": 10}

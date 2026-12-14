@@ -1,0 +1,5 @@
+{"meta": {"world": "flat", "packs": true, "packPrompt": "proceed", "properties": "resource-pack=http://127.0.0.1:8000/pack-a.zip,resource-pack-sha1=44aa65aaa88231fafa701da921b3b95b5b398cd0,require-resource-pack=true", "timeout": 150}}
+// server resource pack offered at join (configuration phase); the prompt is answered "yes"
+{"wait": 40}
+{"chat": "joined"}
+{"wait": 20}

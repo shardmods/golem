@@ -1,0 +1,11 @@
+[package]
+name = "golem-sim"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+golem-math = { path = "../math" }
+
+[dev-dependencies]
+# reads the gzip-compressed fuzz campaign (golden/data/<ver>/fuzz.bin.gz)
+flate2 = "1"

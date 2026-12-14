@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["golem", "crates/*"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = 1
+
+[profile.dev]
+opt-level = 1

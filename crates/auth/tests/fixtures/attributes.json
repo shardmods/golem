@@ -1,0 +1,13 @@
+{
+  "privileges": {
+    "onlineChat": { "enabled": false },
+    "multiplayerServer": { "enabled": true },
+    "multiplayerRealms": { "enabled": true },
+    "telemetry": { "enabled": false },
+    "optionalTelemetry": { "enabled": false }
+  },
+  "profanityFilterPreferences": { "profanityFilterOn": true },
+  "friendsPreferences": { "friends": "ENABLED", "acceptInvites": "DISABLED" },
+  "chatPreferences": { "textCommunication": "FRIENDS_ONLY" },
+  "banStatus": { "bannedScopes": { "MULTIPLAYER": { "banId": "0d1e2f30-4152-4637-8495-a6b7c8d9e0f1", "expires": "2027-01-01T00:00:00Z", "reason": "hate_speech", "reasonMessage": null } } }
+}

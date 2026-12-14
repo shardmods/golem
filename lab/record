@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Records tapes of the real vanilla client on boat.dev sandboxes.
+
+  lab/record [options] script.jsonl [script.jsonl ...]
+
+  -n, --sandboxes N     how many sandboxes to fan out over (default: min(8, number of jobs))
+  -v, --version V       game version: 26.1.2, 26.2 (default) or 26.3; a comma list (26.1.2,26.2,26.3)
+                        records every script on each version over the same sandboxes
+  -o, --out DIR         where tapes go (default lab/tapes/<version>); each tape gets its script next to it.
+                        With several versions, tapes go to DIR/<version>/
+      --name NAME       rename every started sandbox to NAME-<k> (tools that sweep up leftovers by name)
+      --ids-file FILE   append the id of every started sandbox to FILE as soon as it is known
+  -r, --repeat K        record every script K times as <name>.r1.tape ... (determinism experiments)
+      --from NAME       saved boat snapshot to start from (default golem-lab)
+      --fork ID         fork this (stopped) sandbox instead of using a saved snapshot
+      --type TYPE       boat machine size (default: default = 4 vCPU / 8 GB)
+      --keep-logs       also keep client/server logs of jobs that succeeded (failures always keep them)
+
+Each sandbox gets this checkout's recorder jar (recorder/build/golem-rec.jar: run recorder/build.sh
+first), lab/sandbox and lab/worlds, then pulls jobs from a shared queue; one job = one fresh vanilla
+server + one vanilla client (lab/sandbox/job.sh). Sandboxes are ALWAYS deleted at the end, also on
+Ctrl-C or a crash, and `boat list` is checked afterwards.
+
+If neither --from nor --fork is given: the saved snapshot `golem-lab` is used if it exists, otherwise
+the stopped sandbox named `golem-lab-base` is forked (see lab/README.md).
+"""
+import argparse
+import atexit
+import io
+import json
+import queue
+import shutil
+import signal
+import subprocess
+import sys
+import tarfile
+import threading
+import time
+from pathlib import Path
+
+LAB = Path(__file__).resolve().parent
+ROOT = LAB.parent
+AGENT = ROOT / "recorder" / "build" / "golem-rec.jar"
+REMOTE = "/home/user"
+SNAPSHOT = "golem-lab"
+BASE_NAME = "golem-lab-base"
+created = []
+ever_created = []
+retried = set()
+lock = threading.Lock()
+
+
+def log(*a):
+    with lock:
+        print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def boat(*args, timeout=900, check=True):
+    r = subprocess.run(["boat", *args], capture_output=True, text=True, timeout=timeout)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"boat {' '.join(args[:3])} failed: {(r.stderr or r.stdout).strip()[-400:]}")
+    return r.stdout
+
+
+def sh(sandbox, command, timeout=120):
+    """Runs a shell command on the sandbox; returns (exit code, stdout)."""
+    r = subprocess.run(["boat", "exec", sandbox, "--timeout", str(timeout), "--json", "--", "bash", "-c", command],
+                       capture_output=True, text=True, timeout=timeout + 60)
+    try:
+        out = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        raise RuntimeError(f"boat exec on {sandbox} failed: {(r.stderr or r.stdout).strip()[-400:]}")
+    return out.get("exitCode"), out.get("stdout", "")
+
+
+def remember(ids, args):
+    """Records sandboxes this run created (before anything else can fail), and names them."""
+    with lock:
+        created.extend(ids)
+        ever_created.extend(ids)
+        if args.ids_file:
+            with open(args.ids_file, "a") as f:
+                f.writelines(f"{i}\n" for i in ids)
+    if args.name:
+        for i in ids:
+            with lock:
+                k = ever_created.index(i) + 1
+            subprocess.run(["boat", "rename", i, f"{args.name}-{k}"], capture_output=True, timeout=60)
+
+
+def delete_all():
+    with lock:
+        ids = list(created)
+        created.clear()
+    for s in ids:
+        subprocess.run(["boat", "delete", s, "--yes"], capture_output=True, timeout=120)
+    if ids:
+        print(f"deleted {len(ids)} sandboxes", flush=True)
+
+
+def ids_from(text):
+    out = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            o = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        for cand in [o] + list(o.get("sandboxes", []) if isinstance(o.get("sandboxes"), list) else []):
+            i = cand.get("id") if isinstance(cand, dict) else cand
+            if isinstance(i, str) and i.startswith("bx_") and i not in out:
+                out.append(i)
+    return out
+
+
+def listing():
+    return json.loads(boat("list", "--all", "--json")).get("sandboxes", [])
+
+
+def start_sandboxes(n, args):
+    source = None
+    if args.fork:
+        source = ("fork", args.fork)
+    elif args.snapshot:
+        source = ("from", args.snapshot)
+    else:
+        named = [s["name"] for s in json.loads(boat("snapshots", "--json")).get("named", [])]
+        if SNAPSHOT in named:
+            source = ("from", SNAPSHOT)
+        else:
+            base = next((s for s in listing() if s.get("name") == BASE_NAME), None)
+            if not base:
+                raise SystemExit(f"no saved snapshot '{SNAPSHOT}' and no sandbox named '{BASE_NAME}': see lab/README.md (lab/setup/build-base)")
+            source = ("fork", base["id"])
+    log(f"starting {n} sandboxes ({source[0]} {source[1]}, type {args.type})")
+    if source[0] == "from":
+        out = boat("new", "--from", source[1], "--count", str(n), "--type", args.type, "--name", "golem-rec", "--json")
+        ids = ids_from(out)
+        remember(ids, args)
+    else:
+        ids = []
+
+        def fork():
+            out = boat("fork", source[1], "--type", args.type, "--json", "--wait")
+            new = [i for i in ids_from(out) if i != source[1]]
+            remember(new, args)
+            with lock:
+                ids.extend(new[:1])
+
+        threads = [threading.Thread(target=fork) for _ in range(n)]
+        [t.start() for t in threads]
+        [t.join() for t in threads]
+    if len(ids) < n:
+        log(f"warning: asked for {n} sandboxes, got {len(ids)}")
+    if not ids:
+        raise SystemExit("no sandbox started")
+    return ids
+
+
+def wait_ready(sandbox, timeout=300):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            code, out = sh(sandbox, "echo ready", timeout=20)
+            if code == 0 and "ready" in out:
+                return
+        except (RuntimeError, subprocess.TimeoutExpired):
+            pass
+        time.sleep(3)
+    raise RuntimeError(f"{sandbox} never became ready")
+
+
+def bundle(scripts):
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        tar.add(AGENT, "lab/recorder/golem-rec.jar")
+        for d in ("sandbox", "worlds"):
+            tar.add(LAB / d, f"lab/{d}")
+        for s in scripts:
+            tar.add(s, f"lab/jobs/{s.name}")
+    return buf.getvalue()
+
+
+def worker(sandbox, jobs, results, args, tmp):
+    try:
+        wait_ready(sandbox)
+        tar = tmp / f"{sandbox}.tgz"
+        tar.write_bytes(bundle(sorted({j[2] for j in args.all_jobs}, key=lambda p: p.name)))
+        boat("scp", str(tar), f"{sandbox}:{REMOTE}/bundle.tgz")
+        tar.unlink()
+        code, out = sh(sandbox, f"cd {REMOTE} && tar -xzf bundle.tgz && chmod +x lab/sandbox/*.sh && ls {' '.join('lab/worlds/' + v for v in args.versions)} && "
+                                # a fresh sandbox reads its disk lazily: pull the JDK and game files in parallel first
+                                f"(find -L lab/jdk {' '.join('lab/versions/' + v for v in args.versions)} lab/libraries -type f -print0 | xargs -0 -P 32 -n 50 cat > /dev/null)", timeout=300)
+        if code != 0:
+            raise RuntimeError(f"setup failed on {sandbox}: {out[-300:]}")
+    except Exception as e:  # this sandbox is unusable; the others take its jobs
+        log(f"{sandbox}: {e}")
+        return
+    while True:
+        try:
+            version, out_name, script = jobs.get_nowait()
+        except queue.Empty:
+            return
+        started = time.monotonic()
+        res = {"name": out_name, "version": version, "status": "error", "sandbox": sandbox}
+        rname = f"{version}-{out_name}"
+        out_dir = args.out / version if len(args.versions) > 1 else args.out
+        try:
+            remote_out = f"{REMOTE}/out/{rname}"
+            marker = f"{remote_out}/done"
+            # jobs can outlive one exec call: run detached and poll for the marker
+            boat("exec", sandbox, "--detach", "--", "bash", "-c",
+                 f"cd {REMOTE}/lab && mkdir -p {remote_out} && sandbox/job.sh {version} jobs/{script.name} {remote_out} > {remote_out}/job.log 2>&1; "
+                 f"cd {remote_out} && tar -czf ../{rname}.tgz . ; touch {marker}")
+            deadline = time.monotonic() + 1500
+            while sh(sandbox, f"test -f {marker}", timeout=30)[0] != 0:
+                if time.monotonic() > deadline:
+                    raise RuntimeError("job did not finish in 25 minutes")
+                time.sleep(4)
+            local = tmp / f"{rname}.tgz"
+            boat("scp", f"{sandbox}:{REMOTE}/out/{rname}.tgz", str(local))
+            stage = tmp / rname
+            stage.mkdir()
+            with tarfile.open(local) as t:
+                t.extractall(stage, filter="data")
+            local.unlink()
+            stem = script.stem
+            job = json.loads((stage / f"{stem}.job.json").read_text()) if (stage / f"{stem}.job.json").exists() else {}
+            res.update(job)
+            res["name"] = out_name
+            res["version"] = version
+            tape = stage / f"{stem}.tape"
+            if tape.exists():
+                shutil.copyfile(tape, out_dir / f"{out_name}.tape")
+                shutil.copyfile(script, out_dir / f"{out_name}.jsonl")
+            if res.get("status") != "ok" or args.keep_logs:
+                logs = out_dir / "logs"
+                logs.mkdir(exist_ok=True)
+                for f in stage.iterdir():
+                    if f.suffix == ".log":
+                        shutil.copyfile(f, logs / f.name.replace(stem, out_name, 1))
+        except Exception as e:
+            res["error"] = str(e)[-300:]
+        res["wall"] = round(time.monotonic() - started)
+        # a server or client that broke on its own (not the script's doing) gets one more try
+        if res.get("status") not in ("ok", "script-failed") and rname not in retried:
+            retried.add(rname)
+            log(f"{sandbox} {rname}: {res.get('status')} {res.get('error', '')}; retrying once")
+            try:
+                sh(sandbox, f"mv {REMOTE}/out/{rname} {REMOTE}/out/{rname}.try1; mv {REMOTE}/out/{rname}.tgz {REMOTE}/out/{rname}.try1.tgz", timeout=30)
+            except Exception:
+                pass
+            jobs.put((version, out_name, script))
+            continue
+        results.append(res)
+        log(f"{sandbox} {rname}: {res.get('status')} ({res['wall']}s, {res.get('tapeBytes', 0) // 1024} KB)" + (f" {res['error']}" if "error" in res else ""))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("scripts", nargs="+", type=Path)
+    ap.add_argument("-n", "--sandboxes", type=int)
+    ap.add_argument("-v", "--version", default="26.2")
+    ap.add_argument("-o", "--out", type=Path)
+    ap.add_argument("-r", "--repeat", type=int, default=1)
+    ap.add_argument("--from", dest="snapshot")
+    ap.add_argument("--fork")
+    ap.add_argument("--type", default="default")
+    ap.add_argument("--keep-logs", action="store_true")
+    ap.add_argument("--name")
+    ap.add_argument("--ids-file")
+    args = ap.parse_args()
+    if not AGENT.exists():
+        raise SystemExit(f"{AGENT} is missing: run `heavy recorder/build.sh` first")
+    for s in args.scripts:
+        if not s.exists():
+            raise SystemExit(f"no such script: {s}")
+    args.versions = [v for v in args.version.split(",") if v]
+    if len(args.versions) > 1 and not args.out:
+        args.out = LAB / "tapes"
+    args.out = (args.out or LAB / "tapes" / args.versions[0]).resolve()
+    args.out.mkdir(parents=True, exist_ok=True)
+    for v in args.versions:
+        if len(args.versions) > 1:
+            (args.out / v).mkdir(exist_ok=True)
+    args.all_jobs = [(v, f"{s.stem}.r{k}" if args.repeat > 1 else s.stem, s.resolve())
+                     for v in args.versions for s in args.scripts for k in range(1, args.repeat + 1)]
+    n = min(args.sandboxes or 8, len(args.all_jobs))
+    tmp = Path(subprocess.run(["mktemp", "-d", "/tmp/golem-record.XXXXXX"], capture_output=True, text=True, check=True).stdout.strip())
+
+    atexit.register(delete_all)
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, lambda *_: sys.exit(130))
+    started = time.monotonic()
+    results = []
+    try:
+        ids = start_sandboxes(n, args)
+        jobs = queue.Queue()
+        # longest scripts first, so the tail of the batch is short jobs
+        for j in sorted(args.all_jobs, key=lambda j: -j[2].stat().st_size):
+            jobs.put(j)
+        threads = [threading.Thread(target=worker, args=(s, jobs, results, args, tmp), daemon=True) for s in ids]
+        [t.start() for t in threads]
+        while any(t.is_alive() for t in threads):
+            time.sleep(0.5)
+    finally:
+        delete_all()
+        shutil.rmtree(tmp, ignore_errors=True)
+        try:
+            left = [s["id"] for s in listing() if s["id"] in ever_created]
+            print(f"boat list: {len(left)} of this run's {len(ever_created)} sandboxes still exist" + (f": {left}" if left else ""), flush=True)
+        except Exception as e:
+            print(f"could not check boat list: {e}", flush=True)
+    ok = [r for r in results if r.get("status") == "ok"]
+    missing = {(j[0], j[1]) for j in args.all_jobs} - {(r.get("version"), r["name"]) for r in results}
+    print(f"\n{len(ok)}/{len(args.all_jobs)} tapes recorded in {time.monotonic() - started:.0f}s -> {args.out}")
+    for r in sorted(results, key=lambda r: (r.get("version", ""), r["name"])):
+        if r.get("status") != "ok":
+            print(f"  FAILED {r.get('version')} {r['name']}: {r.get('status')} {r.get('error', '')} (logs in {args.out})")
+    for v, m in sorted(missing):
+        print(f"  NOT RUN {v} {m}")
+    (args.out / "last-batch.json").write_text(json.dumps(sorted(results, key=lambda r: (r.get("version", ""), r["name"])), indent=1))
+    sys.exit(0 if len(ok) == len(args.all_jobs) else 1)
+
+
+if __name__ == "__main__":
+    main()

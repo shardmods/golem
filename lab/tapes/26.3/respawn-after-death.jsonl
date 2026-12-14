@@ -1,0 +1,24 @@
+{"meta": {"world": "flat"}}
+{"wait": 40}
+{"key": "key.forward", "down": true}
+{"wait": 20}
+{"key": "key.forward", "down": false}
+{"cmd": "kill @s", "after": 2}
+{"until": "screen:DeathScreen", "timeout": 100}
+{"wait": 30}
+{"click": {"widget": 0}}
+{"until": "alive", "timeout": 100}
+{"until": "noScreen", "timeout": 100}
+{"wait": 20}
+{"key": "key.forward", "down": true}
+{"wait": 20}
+{"key": "key.forward", "down": false}
+{"server": "tp golem 0.5 -20 0.5 0 0", "after": 10}
+{"until": "screen:DeathScreen", "timeout": 200}
+{"wait": 30}
+{"click": {"widget": 0}}
+{"until": "alive", "timeout": 100}
+{"until": "noScreen", "timeout": 100}
+{"wait": 20}
+{"tap": "key.jump", "ticks": 2}
+{"wait": 30}

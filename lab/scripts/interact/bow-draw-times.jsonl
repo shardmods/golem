@@ -1,0 +1,112 @@
+{"meta": {"world": "flat", "timeout": 420}}
+{"wait": 40}
+{"server": "clear golem", "after": 3}
+{"wait": 10}
+{"server": "item replace entity golem hotbar.0 with minecraft:bow", "after": 2}
+{"server": "item replace entity golem hotbar.1 with minecraft:bow[enchantments={infinity:1}]", "after": 2}
+{"server": "item replace entity golem hotbar.8 with minecraft:arrow 64", "after": 2}
+{"wait": 5}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"look": [0, -15], "ticks": 6}
+{"note": "bow drawn 1 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 1}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 2 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 2}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 3 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 3}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 4 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 4}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 5 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 5}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 7 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 7}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 10 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 10}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 14 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 14}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 19 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 19}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 20 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 20}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 21 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 21}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 25 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 25}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 40 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 40}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn 72 ticks"}
+{"key": "key.use", "down": true}
+{"wait": 72}
+{"key": "key.use", "down": false}
+{"wait": 8}
+{"note": "bow drawn while sneaking and walking"}
+{"key": "key.sneak", "down": true}
+{"key": "key.forward", "down": true}
+{"key": "key.use", "down": true}
+{"wait": 22}
+{"key": "key.use", "down": false}
+{"key": "key.forward", "down": false}
+{"key": "key.sneak", "down": false}
+{"wait": 10}
+{"note": "no arrows: survival cannot draw"}
+{"server": "clear golem minecraft:arrow", "after": 5}
+{"key": "key.use", "down": true}
+{"wait": 20}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"note": "infinity bow without arrows"}
+{"tap": "key.hotbar.2", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 20}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"note": "creative without arrows"}
+{"cmd": "gamemode creative", "after": 10}
+{"tap": "key.hotbar.1", "ticks": 1}
+{"wait": 3}
+{"key": "key.use", "down": true}
+{"wait": 20}
+{"key": "key.use", "down": false}
+{"wait": 5}
+{"cmd": "gamemode survival", "after": 10}
